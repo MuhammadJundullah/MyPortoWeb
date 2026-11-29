@@ -34,8 +34,7 @@ const Header = forwardRef<HTMLInputElement, HeaderProps>(
             Manage {dynamicText}
           </h1>
           <p className="mt-2 text-[#697674]">
-            Kelola {dynamicText.toLowerCase()} kamu dengan rapi dan profesional
-            dengan mengarsipkan {dynamicText.toLowerCase()} yang tidak relevan.
+            Kelola {dynamicText.toLowerCase()} kamu dengan rapi dan profesional.
           </p>
         </div>
         <div className="sm:flex gap-3 items-center mb-10">

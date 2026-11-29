@@ -134,7 +134,7 @@ export default function InputForm() {
           data-sitekey="6LcXUmsrAAAAAJbBituIcTz_cnU2oAZvJV6z0TnH"
           data-callback="onSubmitCaptcha"
           data-action="submit"
-          className="g-recaptcha w-full bg-[#0F3D3E] text-white hover:bg-[#185253]">
+          className="g-recaptcha w-full bg-[#0F3D3E] text-white hover:bg-[#185253] cursor-pointer">
           Login
         </Button>
       </form>

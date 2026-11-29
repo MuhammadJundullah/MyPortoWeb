@@ -164,7 +164,7 @@ export default function ManageEducations() {
                 {item.major} · {item.date}
               </p>
             </div>
-            <Button type="button" variant="outline" onClick={() => edit(item)}>
+            <Button className="cursor-pointer" type="button" variant="outline" onClick={() => edit(item)}>
               Edit
             </Button>
             <Button

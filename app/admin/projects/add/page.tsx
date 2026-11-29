@@ -127,8 +127,8 @@ export default function AddProject() {
   ];
 
   return (
-    <div className="sm:mx-auto sm:w-6xl flex flex-col justify-center text-black">
-      <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 text-black sm:px-6">
+      <div>
         <BackButton href="/admin/projects" />
       </div>
 
