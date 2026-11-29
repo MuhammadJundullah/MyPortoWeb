@@ -46,28 +46,30 @@
 
 body {
   @apply font-sans;
+  background: #f1f3f2;
+  color: #1f2a2a;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --radius: 1.5rem;
+  --background: #f1f3f2;
+  --foreground: #1f2a2a;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --primary: #0f3d3e;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edeb;
+  --secondary-foreground: #243332;
+  --muted: #e8edeb;
+  --muted-foreground: #697674;
+  --accent: #e8edeb;
+  --accent-foreground: #243332;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #dfe5e2;
+  --input: #dfe5e2;
+  --ring: #0f3d3e;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -84,24 +86,24 @@ body {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --background: #f1f3f2;
+  --foreground: #1f2a2a;
+  --card: #ffffff;
+  --card-foreground: #1f2a2a;
+  --popover: #ffffff;
+  --popover-foreground: #1f2a2a;
+  --primary: #0f3d3e;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edeb;
+  --secondary-foreground: #243332;
+  --muted: #e8edeb;
+  --muted-foreground: #697674;
+  --accent: #e8edeb;
+  --accent-foreground: #243332;
+  --destructive: #b54747;
+  --border: #dfe5e2;
+  --input: #dfe5e2;
+  --ring: #0f3d3e;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -115,6 +117,79 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+[data-slot="card"] {
+  border-color: #e7ece9;
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(27, 46, 43, 0.06);
+}
+
+[data-slot="button"] {
+  border-radius: 9999px;
+}
+
+[data-slot="input"],
+textarea,
+select {
+  border-color: #dfe5e2;
+  border-radius: 0.875rem;
+  background-color: #fff;
+}
+
+.admin-shell {
+  color: #1f2a2a;
+}
+
+.admin-shell form {
+  border: 1px solid #e7ece9;
+  border-radius: 1.75rem;
+  background: #fff;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  box-shadow: 0 16px 42px rgba(27, 46, 43, 0.06);
+}
+
+[class*="bg-gradient-to-br"] {
+  background-image: none !important;
+}
+
+[class*="bg-white/80"] {
+  background-color: #fff !important;
+  border-color: #e7ece9 !important;
+  border-radius: 1.75rem !important;
+  box-shadow: 0 16px 42px rgba(27, 46, 43, 0.06) !important;
+  backdrop-filter: none !important;
+}
+
+[class*="bg-blue-100"],
+[class*="bg-blue-900"],
+[class*="bg-indigo-100"],
+[class*="bg-indigo-900"] {
+  background: #e8edeb !important;
+  border-color: #dfe5e2 !important;
+  color: #0f3d3e !important;
+}
+
+[class*="text-blue-"],
+[class*="text-indigo-"],
+[class*="text-purple-"] {
+  color: #0f3d3e !important;
+}
+
+[class*="bg-blue-50"],
+[class*="bg-purple-"] {
+  background-color: #e8edeb !important;
+}
+
+.auth-register form button {
+  border-radius: 9999px;
+  background: #0f3d3e;
+  color: #fff;
+}
+
+.auth-register > section > a {
+  color: #697674;
 }
 
 @layer base {

@@ -9,18 +9,18 @@ const Footer = ({ name = "Sayid", instagram, twitter, lastUpdated, showLinks = t
   return (
     <section id="Footer">
       <footer>
-        <div className="flex justify-between items-center md:mx-auto mx-5 max-w-6xl sm:space-y-3 sm:py-5 py-3 border-t">
+        <div className="mx-5 flex max-w-6xl items-center justify-between rounded-[1.5rem] px-6 py-5  md:mx-auto sm:space-y-3">
           <div>
-            <p className="sm:text-sm text-xs text-gray-400 dark:text-white py-2">
+            <p className="py-2 text-xs text-[#697674] sm:text-sm">
               Last updated on {formattedLastUpdated}
             </p>
             <div>
-              <p className="sm:text-xl text-xs text-gray-900 dark:text-white">
+              <p className="text-xs font-semibold text-[#1f2a2a] sm:text-base">
                 {name}. &copy; {new Date().getFullYear()}
               </p>
             </div>
           </div>
-          {showLinks && <ul className="flex justify-start gap-6 sm:justify-end dark:text-white text-gray-900">
+          {showLinks && <ul className="flex justify-start gap-4 text-[#52615e] sm:justify-end">
             <li><Link href="/register" className="text-sm hidden sm:block underline transition hover:opacity-75">Buat portofolio</Link></li>
             <li><Link href="/login" className="text-sm underline transition hover:opacity-75">Masuk</Link></li>
             {instagram && <li>

@@ -30,7 +30,7 @@ const TextAreaInput: React.FC<DynamicTextareaProps> = ({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="w-full p-2 border border-gray-300 rounded-md text-sm dark:text-white dark:placeholder:text-gray-300 dark:bg-gray-500"
+        className="w-full rounded-xl border border-[#dfe5e2] bg-white p-3 text-sm text-[#1f2a2a] placeholder:text-[#9aa5a2] outline-none transition focus:border-[#0F3D3E] focus:ring-2 focus:ring-[#0F3D3E]/10"
         required={required}
       />
     </div>

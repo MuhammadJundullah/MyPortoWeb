@@ -18,23 +18,17 @@ export default function Projects({ data, username }: Props) {
 
   return (
     <section id="projects">
-      <div className="py-20 flex flex-col sm:mx-auto mx-5 font-thin text-center text-[#0f172a] sm:w-6xl">
-        <span className="flex items-center">
-          <span className="shrink-0 pe-4">
-            <h1 className="sm:text-5xl text-2xl font-mono font-semibold text-gray-800 dark:text-white">
-              My Projects Experience
-            </h1>
-          </span>
-          <span className="h-px flex-1 bg-gray-300"></span>
-        </span>
+      <div className="mx-5 flex max-w-6xl flex-col py-8 text-[#1f2a2a] sm:mx-auto sm:py-12">
+        <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Pilihan</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">My Projects Experience</h2>
 
-        <div className="sm:my-20 my-8">
+        <div className="my-8 rounded-[2rem] bg-white p-5 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:my-10 sm:p-8">
           {projects.length === 0 ? (
             <p className="py-10 text-center text-base text-gray-500 dark:text-gray-300">
               No project experiences to display yet.
             </p>
           ) : (
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, i) => {
               const animationDelay = i * 0.01;
               const finalDirection = "vertical";
@@ -44,7 +38,7 @@ export default function Projects({ data, username }: Props) {
                   <Link
                     href={`/project/${project.id}${username ? `?username=${encodeURIComponent(username)}` : ""}`}
                     className="group block">
-                    <div className="group-hover:scale-105 transition-all duration-300">
+                    <div className="transition-all duration-300">
                       <CustomAnimatedContent
                         distance={finalDistance}
                         direction={finalDirection}
@@ -53,7 +47,7 @@ export default function Projects({ data, username }: Props) {
                         threshold={0.1}
                         delay={animationDelay}>
                         {/* Modern Card Container */}
-                        <div className="relative w-80 h-96 bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-700 group-hover:shadow-xl transition-all duration-300">
+                        <div className="relative h-full min-h-[22rem] overflow-hidden rounded-[1.5rem] border border-[#edf0ee] bg-white transition-shadow duration-300 group-hover:shadow-lg">
                           {/* Image Section */}
                           <div className="relative h-48 overflow-hidden">
                             {typeof project.photo === "string" && project.photo ? (
@@ -65,25 +59,18 @@ export default function Projects({ data, username }: Props) {
                                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                               />
                             ) : (
-                              <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 text-sm font-medium text-slate-500 dark:from-gray-700 dark:via-gray-800 dark:to-slate-900 dark:text-gray-300">
+                              <div className="flex h-full items-center justify-center bg-[#e8edeb] text-sm font-medium text-[#697674]">
                                 Belum ada foto proyek
                               </div>
                             )}
 
-                            {/* Gradient Overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
                           </div>
 
                           {/* Content Section */}
-                          <div className="p-5">
-                            <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2 line-clamp-2">
+                            <div className="p-5">
+                            <h3 className="mb-3 line-clamp-2 text-xl font-bold text-[#1f2a2a]">
                               {project.judul}
                             </h3>
-
-                            <div className="flex items-center mb-3">
-                              <div className="w-full h-px bg-gradient-to-r from-gray-200 to-gray-200 dark:from-gray-600 dark:to-gray-600"></div>
-                            </div>
 
                             {/* Tech Stack */}
                             <div className="flex flex-wrap gap-1 mb-4">
@@ -92,12 +79,12 @@ export default function Projects({ data, username }: Props) {
                                 .map((tech, index) => (
                                   <span
                                     key={index}
-                                    className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs px-2 py-1 rounded-md">
+                                    className="rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-medium text-[#52615e]">
                                     {tech.trim()}
                                   </span>
                                 ))}
                               {(project.tech || "").split(",").filter(Boolean).length > 3 && (
-                                <span className="bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-xs px-2 py-1 rounded-md">
+                                <span className="rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-medium text-[#697674]">
                                   +{(project.tech || "").split(",").filter(Boolean).length - 3}
                                 </span>
                               )}
@@ -105,7 +92,7 @@ export default function Projects({ data, username }: Props) {
 
                             {/* Action Button */}
                             <div className="flex justify-between items-center">
-                              <div className="flex items-center text-blue-600 dark:text-blue-400 text-sm font-medium">
+                              <div className="flex items-center text-[#0F3D3E] text-sm font-semibold">
                                 View Details
                                 <FaArrowUpRightFromSquare className="ml-1 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
                               </div>
@@ -113,7 +100,6 @@ export default function Projects({ data, username }: Props) {
                           </div>
 
                           {/* Hover Effect Border */}
-                          <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-500/20 rounded-xl transition-all duration-300 pointer-events-none"></div>
                         </div>
                       </CustomAnimatedContent>
                     </div>

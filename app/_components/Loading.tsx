@@ -2,8 +2,8 @@ import React, { FC } from 'react';
 
 const Loading: FC = () => {
     return (
-      <div className="flex flex-col justify-center items-center">
-        <span className="loading loading-dots loading-xl dark:text-white"></span>
+      <div className="flex flex-col items-center justify-center">
+        <span className="loading loading-dots loading-xl text-[#0F3D3E]"></span>
       </div>
     );
 }

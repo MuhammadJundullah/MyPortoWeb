@@ -34,17 +34,11 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
 
   return (
     <section id="certificates">
-      <div className="sm:py-40 flex flex-col max-w-6xl sm:mx-auto mx-5 mb-20 font-thin text-center">
-        <span className="text-2xl flex items-center">
-          <span className="shrink-0 pe-4 ">
-            <h1 className="sm:text-5xl font-mono font-semibold text-gray-800 dark:text-white">
-              My Certifications
-            </h1>
-          </span>
-          <span className="h-px flex-1 bg-gray-300 "></span>
-        </span>
-        <div className="sm:my-20 mx-2">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="mx-5 mb-12 flex max-w-6xl flex-col sm:mx-auto sm:py-12">
+        <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Pencapaian</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight text-[#1f2a2a] sm:text-4xl">My Certifications</h2>
+        <div className="rounded-[2rem] bg-white p-5 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:p-8">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certificates.length === 0 ? (
               <p className="col-span-full text-center text-gray-500 dark:text-gray-300">
                 No certificates to display yet.
@@ -61,7 +55,7 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
                 return (
                   <div
                     key={i}
-                    className="w-full hover:scale-105 transition-all duration-300 ease-in-out"
+                    className="w-full cursor-pointer overflow-hidden rounded-[1.5rem] border border-[#edf0ee] bg-white transition-shadow duration-300 hover:shadow-lg"
                     onClick={() =>
                       openModal(imageUrl, certificate.name, certificate.site)
                     }>
@@ -78,14 +72,14 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
                           alt={certificate.name}
                           width={345}
                           height={140}
-                          className="w-full rounded-lg shadow-lg cursor-pointer"
+                          className="w-full cursor-pointer"
                           style={{ objectFit: "cover" }}
                         />
-                        <div className="mx-auto mt-4 items-center justify-center text-center mb-7">
-                          <h3 className="font-semibold text-gray-800 dark:text-white">
+                        <div className="mx-auto items-center justify-center px-5 py-4 text-left">
+                          <h3 className="font-bold text-[#1f2a2a]">
                             {certificate.desc}
                           </h3>
-                          <time className="text-gray-500 font-medium dark:text-white">
+                          <time className="mt-2 inline-flex rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-medium text-[#697674]">
                             {certificate.date}
                           </time>
                         </div>

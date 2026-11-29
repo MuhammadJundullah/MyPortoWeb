@@ -28,11 +28,11 @@ const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: str
   return (
     <div
       className={`
-        flex flex-row justify-between fixed top-4 left-1/2 -translate-x-1/2 sm:text-3xl text-lg font-bold sm:w-6xl w-xs z-1 text-gray-500 dark:text-white dark:bg-gray-900 rounded-4xl px-7 items-center sm:mx-0 sm:py-6 py-3 transition-all duration-300
+        flex flex-row justify-between fixed top-4 left-1/2 -translate-x-1/2 text-lg font-bold w-[calc(100%-2rem)] max-w-6xl z-50 text-white rounded-full px-5 sm:px-8 items-center sm:py-4 py-3 transition-all duration-300
         ${
           scrolled
-            ? "bg-gray-600/70 text-white backdrop-blur-xl blur-3xl opacity-0 hover:opacity-100 hover:blur-none duration-500"
-            : "bg-gray-300/70"
+            ? "bg-[#0F3D3E]/95 shadow-lg shadow-[#0F3D3E]/10 backdrop-blur-xl"
+            : "bg-[#0F3D3E] shadow-lg shadow-[#0F3D3E]/10"
         }
       `}>
       <a href="#hello">
@@ -51,7 +51,7 @@ const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: str
           href={github}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-whitetransition-colors">
+          className="text-white transition-colors">
           <PiGithubLogoLight />
         </Link>}
       </div>

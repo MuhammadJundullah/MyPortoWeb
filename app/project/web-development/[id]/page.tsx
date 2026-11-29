@@ -46,7 +46,7 @@ export default async function Page({ params, searchParams }: {
         <div className="mb-8">
           <Link
             href={username ? "/" + username + "#projects" : "/#projects"}
-            className="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors duration-200 group">
+            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 dark:hover:text-gray transition-colors duration-200 group">
             <FaArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span className="font-medium">Back to Projects</span>
           </Link>
@@ -58,7 +58,7 @@ export default async function Page({ params, searchParams }: {
           <div className="lg:col-span-2 space-y-8">
             {/* Project Header */}
             <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-8 border border-gray-200/50 dark:border-gray-700/50 shadow-sm">
-              <h1 className="text-3xl lg:text-5xl font-bold text-gray-900 dark:text-white">
+              <h1 className="text-3xl lg:text-5xl font-bold text-gray-900">
                 {item.judul}
               </h1>
             </div>
@@ -85,11 +85,11 @@ export default async function Page({ params, searchParams }: {
 
             {/* Project Description */}
             <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 border border-slate-200/50 dark:border-gray-700/50 shadow-sm">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              <h2 className="text-2xl font-bold text-slate-900 mb-4">
                 About This Project
               </h2>
               <div
-                className="prose prose-lg dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-relaxed"
+                className="prose prose-lg dark:prose-invert max-w-none text-slate-700 leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: item.desc }}
               />
             </div>
@@ -100,7 +100,7 @@ export default async function Page({ params, searchParams }: {
             <div className="sticky top-8 space-y-6">
               {/* Tools */}
               <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 border border-slate-200/50 dark:border-gray-700/50 shadow-sm">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                <h3 className="text-xl font-bold text-slate-900  mb-4 flex items-center gap-2">
                   Tools
                 </h3>
                 <div className="flex flex-wrap gap-2">

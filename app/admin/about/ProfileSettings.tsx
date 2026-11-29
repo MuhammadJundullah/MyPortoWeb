@@ -91,9 +91,9 @@ export default function ProfileSettings() {
   }
 
   return (
-    <section className="mb-10 rounded-xl border bg-white p-6 mt-10 shadow-sm dark:bg-gray-700">
-      <h2 className="text-2xl font-bold dark:text-white">Identitas Portofolio</h2>
-      <p className="mb-5 mt-1 text-sm text-gray-500 dark:text-gray-200">
+    <section className="mb-10 mt-10 rounded-[1.75rem] border border-[#e7ece9] bg-white p-6 shadow-[0_16px_42px_rgba(27,46,43,0.06)] sm:p-8">
+      <h2 className="text-2xl font-bold tracking-tight text-[#1f2a2a]">Identitas Portofolio</h2>
+      <p className="mb-5 mt-1 text-sm text-[#697674]">
         Username publik: /{profile.username}
       </p>
       <form onSubmit={save} className="grid gap-4 sm:grid-cols-2 dark:text-white">

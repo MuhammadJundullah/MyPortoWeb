@@ -12,16 +12,10 @@ export default function Educations({ data }: EducationsProps) {
 
   return (
     <section id="Educations">
-      <div className="flex max-w-6xl flex-col font-thin sm:mx-auto sm:py-24 sm:mb-20 mx-5">
-        <span className="text-2xl flex items-center sm:mb-10">
-          <span className="shrink-0 pe-4">
-            <h1 className="sm:text-5xl font-mono font-semibold  text-gray-800 dark:text-white">
-              Educations
-            </h1>
-          </span>
-          <span className="h-px flex-1 bg-gray-300"></span>
-        </span>
-        <div className="my-12 mx-auto w-full max-w-4xl">
+      <div className="mx-5 flex max-w-6xl flex-col sm:mx-auto sm:py-12">
+        <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Pendidikan</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight text-[#1f2a2a] sm:text-4xl">Education</h2>
+        <div className="mx-auto my-4 w-full max-w-4xl rounded-[2rem] bg-white p-6 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:p-10">
           {educations.length === 0 ? (
             <p className="text-gray-500 dark:text-gray-300 text-center">No education history to display yet.</p>
           ) : (
@@ -31,7 +25,7 @@ export default function Educations({ data }: EducationsProps) {
                   {index < educations.length - 1 && (
                     <span aria-hidden="true" className="absolute left-[5px] top-2 h-[calc(100%+3.25rem)] w-0.5 bg-gray-200 dark:bg-gray-700" />
                   )}
-                  <span aria-hidden="true" className="absolute left-0 top-2 size-3 rounded-full bg-gray-800 dark:bg-white" />
+                  <span aria-hidden="true" className="absolute left-0 top-2 size-3 rounded-full bg-[#0F3D3E]" />
                   <Image
                     src={education.name}
                     alt={`${education.school} logo`}
@@ -41,13 +35,13 @@ export default function Educations({ data }: EducationsProps) {
                     className="size-20 shrink-0 rounded-full border border-gray-200 bg-white object-contain p-1 sm:size-32"
                   />
                   <div className="min-w-0 pb-1">
-                    <h3 className="text-2xl font-bold text-gray-800 dark:text-white sm:text-4xl">
+                    <h3 className="text-xl font-bold text-[#1f2a2a] sm:text-2xl">
                       {education.school}
                     </h3>
-                    <p className="mt-1 text-xl text-gray-600 dark:text-gray-300 sm:text-2xl">
+                    <p className="mt-1 text-base text-[#52615e] sm:text-lg">
                       {education.major}
                     </p>
-                    <time className="mt-1 block text-lg text-gray-500 dark:text-gray-400 sm:text-xl">
+                    <time className="mt-2 inline-flex rounded-full bg-[#e8edeb] px-3 py-1 text-sm font-medium text-[#697674]">
                       {education.date}
                     </time>
                   </div>

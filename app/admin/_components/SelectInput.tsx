@@ -30,14 +30,14 @@ const SelectInput: React.FC<DynamicSelectProps> = ({
   required = false,
 }) => {
   return (
-    <div className="grid w-xs gap-1.5 dark:text-white">
+    <div className="grid w-full max-w-sm gap-1.5 text-[#344240]">
       <Label htmlFor={id}>{label}</Label>
       <select
         id={id}
         name={name}
         value={value}
         onChange={onChange}
-        className="select bg-gray-100 rounded-2xl px-3 py-2 text-black"
+        className="select w-full rounded-xl border border-[#dfe5e2] bg-white px-4 py-3 text-[#1f2a2a]"
         required={required}>
         <option value="" disabled>
           {placeholder}

@@ -20,7 +20,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   ]);
 
   return (
-    <main className="mx-5 flex min-h-screen flex-col py-5 sm:mx-10">
+    <main className="admin-shell mx-5 flex min-h-screen flex-col py-5 sm:mx-10">
       <div className="mx-auto w-full max-w-6xl sm:px-4">
         <div className="flex items-end">
           <NavMenu />

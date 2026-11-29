@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body
-        className={`${fontSans.variable} ${fontMono.variable} antialiased text-gray-900 dark:bg-gray-800`}>
+        className={`${fontSans.variable} ${fontMono.variable} antialiased text-gray-900`}>
         <div className="min-h-screen flex flex-col">
           <div className="flex-1 flex w-full flex-col">
             {children}

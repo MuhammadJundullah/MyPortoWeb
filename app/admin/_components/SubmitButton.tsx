@@ -31,7 +31,7 @@ const SubmitButton = forwardRef<HTMLButtonElement, SubmitButtonProps>(
         <Button
           type="submit"
           ref={ref}
-          className="mt-5 my-10 text-white bg-black dark:bg-white dark:text-black hover:cursor-pointer dark:hover:bg-gray-300"
+          className="my-10 mt-5 bg-[#0F3D3E] text-white hover:cursor-pointer hover:bg-[#185253]"
           onClick={onClick}>
           {label}
         </Button>

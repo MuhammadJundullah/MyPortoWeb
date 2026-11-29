@@ -13,42 +13,36 @@ export default function WorkExperiences({ data }: WorkExperiencesProps) {
 
   return (
     <section id="work-experiences">
-      <div className="flex flex-col max-w-6xl sm:mx-auto mx-5 sm:mb-20">
-        <span className="text-3xl flex items-center">
-          <span className="shrink-0 pe-4">
-            <h1 className="sm:text-5xl text-2xl font-mono font-semibold text-gray-800 dark:text-white my-10">
-              My Work Experiences
-            </h1>
-          </span>
-          <span className="h-px flex-1 bg-gray-300"></span>
-        </span>
+      <div className="mx-5 mb-10 flex max-w-6xl flex-col sm:mx-auto sm:mb-16">
+        <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Karier</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight text-[#1f2a2a] sm:text-4xl">My Work Experiences</h2>
 
-        <div className="sm:my-20 mx-2">
+        <div className="rounded-[2rem] bg-white p-6 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:p-10">
           {experiences.length === 0 ? (
             <p className="py-10 text-center text-base text-gray-500 dark:text-gray-300">
               No work experiences to display yet.
             </p>
           ) : (
-          <ol className="sm:text-3xl text-xl relative space-y-8 before:absolute before:-ml-px before:h-full before:w-0.5 before:rounded-full before:bg-gray-200 ">
+          <ol className="relative space-y-8 before:absolute before:-ml-px before:h-full before:w-0.5 before:rounded-full before:bg-[#dfe5e2]">
             {experiences.map((exp) => (
               <li
                 key={exp.experience_id}
                 className="relative -ms-1.5 flex items-start gap-4">
-                <span className="size-3 shrink-0 rounded-full bg-gray-800 dark:bg-white"></span>
+                <span className="size-3 shrink-0 rounded-full bg-[#0F3D3E]"></span>
 
                 <div className="-mt-2">
-                  <h3 className="font-bold mb-3 text-gray-600 dark:text-white sm:text-3xl text-lg">
+                  <h3 className="mb-3 text-lg font-bold text-[#1f2a2a] sm:text-2xl">
                     {exp.position} at {exp.company_name}
                   </h3>
 
-                  <time className="sm:flex gap-3 font-medium sm:mt-3 text-gray-600 dark:text-white sm:text-3xl text-lg">
-                    <p className="sm:w-fit w-2/3 px-2 bg-gray-600 dark:bg-gray-300 sm:px-5 text-center text-white dark:text-black rounded-lg">
+                  <time className="flex flex-wrap items-center gap-3 text-sm font-medium text-[#697674] sm:mt-3 sm:text-base">
+                    <p className="w-fit rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-semibold text-[#0F3D3E]">
                       {exp.type}
                     </p>
-                    <span className="sm:block hidden">|</span> {exp.duration}
+                    {exp.duration}
                   </time>
 
-                  <ul className="space-y-2 list-disc list-inside text-start sm:text-3xl text-lg sm:font-thin mb-16 mt-5 text-gray-700 dark:text-white">
+                  <ul className="mt-5 mb-8 list-inside list-disc space-y-2 text-start text-base leading-7 text-[#52615e]">
                     {exp.jobdesks.map((job, idx) => (
                       <li key={`${exp.experience_id}-job-${idx}`}>
                         {job.description}

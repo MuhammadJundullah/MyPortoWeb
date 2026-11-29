@@ -223,7 +223,7 @@ const ManageCertificates = () => {
                 alt={certificate.name}
                 width={500}
                 height={300}
-                className="w-full h-48 object-cover rounded-t-lg"
+                className="w-full h-60 object-cover"
               />
               <CardContent className="flex-grow">
                 <div className="space-y-4">

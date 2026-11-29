@@ -89,19 +89,19 @@ export default function InputForm() {
       <form
         id="login-form"
         onSubmit={form.handleSubmit(onSubmit)}
-        className="w-2/3 space-y-6">
+        className="w-full space-y-6">
         <FormField
           control={form.control}
           name="username"
           render={({ field }) => (
             <FormItem>
-          <FormLabel className="dark:text-white">Username atau email</FormLabel>
+              <FormLabel className="font-medium text-[#344240]">Username atau email</FormLabel>
               <FormControl>
                 <Input
                   placeholder="username atau email"
                   {...field}
                   autoComplete="false"
-                  className="placeholder:dark:text-gray-300 placeholder:dark:font-bold dark:text-white"
+                  className="border-[#dfe5e2] bg-white placeholder:text-[#9aa5a2]"
                 />
               </FormControl>
               <FormMessage />
@@ -114,14 +114,14 @@ export default function InputForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="dark:text-white">Password</FormLabel>
+              <FormLabel className="font-medium text-[#344240]">Password</FormLabel>
               <FormControl>
                 <Input
                   type="password"
                   placeholder="ur passsword"
                   {...field}
                   autoComplete="false"
-                  className="placeholder:dark:text-gray-300 placeholder:dark:font-bold dark:text-white"
+                  className="border-[#dfe5e2] bg-white placeholder:text-[#9aa5a2]"
                 />
               </FormControl>
               <FormMessage />
@@ -134,7 +134,7 @@ export default function InputForm() {
           data-sitekey="6LcXUmsrAAAAAJbBituIcTz_cnU2oAZvJV6z0TnH"
           data-callback="onSubmitCaptcha"
           data-action="submit"
-          className="hover:cursor-pointer bg-black text-white g-recaptcha">
+          className="g-recaptcha w-full bg-[#0F3D3E] text-white hover:bg-[#185253]">
           Login
         </Button>
       </form>
