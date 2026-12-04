@@ -96,13 +96,12 @@ export default function ProfileSettings() {
       <p className="mb-5 mt-1 text-sm text-[#697674]">
         Username publik: /{profile.username}
       </p>
-      <form onSubmit={save} className="grid gap-4 sm:grid-cols-2 dark:text-white">
+      <form onSubmit={save} className="grid gap-4 sm:grid-cols-2">
         <label className="font-medium">
           Nama lengkap
           <Input
             name="name"
             required
-            className="dark:text-white"
             value={profile.name}
             onChange={(event) =>
               setProfile({ ...profile, name: event.target.value })
@@ -115,7 +114,6 @@ export default function ProfileSettings() {
             name="email"
             type="email"
             required
-            className="dark:text-white"
             value={profile.email}
             onChange={(event) =>
               setProfile({ ...profile, email: event.target.value })
@@ -127,7 +125,6 @@ export default function ProfileSettings() {
           <Input
             name="phone"
             value={profile.phone}
-            className="dark:text-white"
             onChange={(event) =>
               setProfile({ ...profile, phone: event.target.value })
             }
@@ -139,7 +136,6 @@ export default function ProfileSettings() {
           <Input
             name="instagram"
             value={profile.instagram}
-            className="dark:text-white"
             onChange={(event) =>
               setProfile({ ...profile, instagram: event.target.value })
             }
@@ -151,7 +147,6 @@ export default function ProfileSettings() {
           <Input
             name="twitter"
             value={profile.twitter}
-            className="dark:text-white"
             onChange={(event) =>
               setProfile({ ...profile, twitter: event.target.value })
             }
@@ -164,7 +159,6 @@ export default function ProfileSettings() {
             name="linkedin"
             type="url"
             value={profile.linkedin}
-            className="dark:text-white"
             onChange={(event) =>
               setProfile({ ...profile, linkedin: event.target.value })
             }
@@ -177,7 +171,6 @@ export default function ProfileSettings() {
             name="github"
             type="url"
             value={profile.github}
-            className="dark:text-white"
             onChange={(event) =>
               setProfile({ ...profile, github: event.target.value })
             }
@@ -190,7 +183,6 @@ export default function ProfileSettings() {
             name="upwork"
             type="url"
             value={profile.upwork}
-            className="dark:text-white"
             onChange={(event) =>
               setProfile({ ...profile, upwork: event.target.value })
             }
@@ -202,7 +194,6 @@ export default function ProfileSettings() {
           <Input
             type="file"
             accept="image/*"
-            className="dark:text-white"
             onChange={(event) => setPhoto(event.target.files?.[0] || null)}
           />
         </label>
@@ -217,7 +208,10 @@ export default function ProfileSettings() {
           />
         )}
         <div className="sm:col-span-2">
-          <Button disabled={saving}>
+          <Button 
+            disabled={saving}
+            className="cursor-pointer" 
+          >
             {saving ? "Menyimpan…" : "Simpan identitas"}
           </Button>
         </div>

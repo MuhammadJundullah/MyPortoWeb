@@ -196,7 +196,7 @@ const ManageProjects = () => {
       ) : filteredProjects.length === 0 ? (
         <div className="text-center py-20 my-20">
           <div className="text-center py-10">
-            <p className="text-gray-500 dark:text-white">
+            <p className="text-gray-500">
               {searchKeyword
                 ? "Tidak ada proyek yang cocok."
                 : "Anda belum membuat proyek apapun."}
@@ -208,7 +208,7 @@ const ManageProjects = () => {
           {filteredProjects.map((project) => (
             <Card
               key={project.id}
-              className="h-full flex flex-col dark:bg-gray-600 dark:text-white">
+              className="h-full flex flex-col dark:bg-gray-600 ">
               <CardHeader>
                 <CardTitle>{project.judul}</CardTitle>
               </CardHeader>
@@ -220,7 +220,7 @@ const ManageProjects = () => {
                   )}
                   {project.desc && <p className="line-clamp-3 text-sm">{project.desc.replace(/<[^>]*>/g, " ")}</p>}
                   <div className="flex items-center justify-start gap-3 pb-5">
-                    <span className="text-sm text-gray-500 dark:text-white">
+                    <span className="text-sm text-gray-500">
                       Status:
                     </span>
                     <StatusDropdown

@@ -125,8 +125,8 @@ const ManageAbout = () => {
     <div className="mx-auto sm:px-4 max-w-6xl">
       <ProfileSettings />
       <div className="sm:my-10">
-        <h1 className="text-3xl dark:text-white font-bold">Manage About</h1>
-        <p className="text-gray-500 dark:text-white font-medium">
+        <h1 className="text-3xl font-bold">Manage About</h1>
+        <p className="text-gray-500 font-medium">
           Kelola data diri kamu dengan rapi dan profesional.
         </p>
       </div>
@@ -186,7 +186,7 @@ const ManageAbout = () => {
                   </div>
                   <Button
                     onClick={() => setIsEditing(true)}
-                    className="flex items-center gap-2">
+                    className="flex items-center gap-2 cursor-pointer">
                     <SquarePen size={16} /> Edit
                   </Button>
                 </>

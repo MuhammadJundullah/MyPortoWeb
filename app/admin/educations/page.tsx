@@ -90,7 +90,7 @@ export default function ManageEducations() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 dark:text-white">
+    <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-3xl font-bold">Kelola Pendidikan</h1>
       <p className="mt-2 text-gray-500">
         Tambah dan kelola pendidikan yang tampil pada portofoliomu.
