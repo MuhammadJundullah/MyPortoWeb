@@ -142,6 +142,28 @@ select {
   color: #1f2a2a;
 }
 
+.always-light-page {
+  color-scheme: light;
+  color: #1f2a2a;
+}
+
+.always-light-page [class*="dark:text-"],
+.always-light-page [class*="dark:placeholder:text-"]::placeholder {
+  color: #1f2a2a !important;
+}
+
+.always-light-page [class*="dark:bg-"] {
+  background-color: #fff !important;
+}
+
+.always-light-page [class*="dark:border-"] {
+  border-color: #dfe5e2 !important;
+}
+
+.always-light-page [class*="text-gray-"] {
+  color: #1f2a2a !important;
+}
+
 .admin-shell form {
   border: 1px solid #e7ece9;
   border-radius: 1.75rem;

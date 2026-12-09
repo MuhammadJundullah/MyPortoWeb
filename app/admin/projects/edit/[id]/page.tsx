@@ -69,7 +69,7 @@ export default function EditProject({
   }
 
   if (!project) {
-    return <div className="dark:text-white">Proyek tidak ditemukan.</div>;
+    return <div className="always-light-page px-4 py-6 text-[#1f2a2a]">Proyek tidak ditemukan.</div>;
   }
 
   // handle file (photo) change state
@@ -144,13 +144,13 @@ export default function EditProject({
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 text-black sm:px-6">
+    <div className="always-light-page mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 text-[#1f2a2a] sm:px-6">
       <div>
         <BackButton href="/admin/projects" />
       </div>
 
-      <form className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-8">
-        <div className="flex flex-col gap-8 dark:text-white">
+      <form className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <div className="flex flex-col gap-8 text-[#1f2a2a]">
           <TextInput
             id="judul"
             label="Nama Proyek"

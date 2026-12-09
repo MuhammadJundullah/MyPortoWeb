@@ -172,7 +172,6 @@ const ManageWorkExperiences = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_REVALIDATE_SECRET}`,
         },
         body: JSON.stringify({
           paths: ["/"],

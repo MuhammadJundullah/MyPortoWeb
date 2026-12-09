@@ -1,11 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { getOwnerId } from "@/lib/portfolio-owner";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const { paths, tags } = await request.json();
 
-  const authHeader = request.headers.get("Authorization");
-  if (authHeader !== `Bearer ${process.env.REVALIDATE_SECRET}`) {
+  if (!(await getOwnerId(request))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

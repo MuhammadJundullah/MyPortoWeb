@@ -57,17 +57,17 @@ export default function EditCertificate({ params }: { params: Promise<{ id: stri
     }
   };
 
-  if (isLoading && !certificate) return <div className="flex h-screen items-center justify-center"><Loading /></div>;
-  if (!certificate) return <p className="p-8">Sertifikat tidak ditemukan.</p>;
+  if (isLoading && !certificate) return <div className="always-light-page flex h-screen items-center justify-center"><Loading /></div>;
+  if (!certificate) return <p className="always-light-page p-8">Sertifikat tidak ditemukan.</p>;
 
   const change = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setCertificate((current) => current ? { ...current, [event.target.name]: event.target.value } : current);
   };
   const statusOptions = [{ value: "published", label: "Published" }, { value: "archived", label: "Archived" }];
 
-  return <div className="mx-auto w-full max-w-6xl px-4 py-6 text-black sm:px-6">
+  return <div className="always-light-page mx-auto w-full max-w-6xl px-4 py-6 text-[#1f2a2a] sm:px-6">
     <BackButton href="/admin/certificates" />
-    <form onSubmit={handleSubmit} className="mt-4 rounded-2xl border p-5 shadow-sm dark:text-white sm:p-8">
+    <form onSubmit={handleSubmit} className="mt-4 rounded-2xl border border-gray-200 bg-white p-5 text-[#1f2a2a] shadow-sm sm:p-8">
       <div className="flex flex-col gap-6">
         <TextInput id="name" label="Nama Sertifikat" type="text" name="name" value={certificate.name} onChange={change} placeholder="Nama sertifikat" required />
         <TextAreaInput id="desc" label="Deskripsi" name="desc" value={certificate.desc} onChange={change} placeholder="Deskripsi sertifikat" required />

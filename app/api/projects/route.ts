@@ -147,40 +147,29 @@ export async function PUT(req: NextRequest) {
     const newPhotoFile = photoEntry instanceof File && photoEntry.size > 0 ? photoEntry : null;
     const deletePhotoExplicitly = formData.get("deletePhoto") === "true";
 
-    const updatedProject = await prisma.$transaction(async (tx) => {
-      let currentProject;
-      if (idParam) {
-        currentProject = await tx.projects.findFirst({
-          where: { id: idParam, ownerId },
-        });
-      }
+    const currentProject = await prisma.projects.findFirst({
+      where: { id: idParam, ownerId },
+      select: { id: true, photo: true },
+    });
 
-      if (!currentProject) {
-        throw new Error("Project not found");
-      }
+    if (!currentProject) {
+      throw new Error("Project not found");
+    }
 
-      let finalPhotoUrl: string | null = currentProject.photo;
+    let finalPhotoUrl: string | null = currentProject.photo;
 
-      if (newPhotoFile) {
-        finalPhotoUrl = await uploadToCloudinary(
-          newPhotoFile,
-          "myporto/projects"
-        );
-      } else if (deletePhotoExplicitly) {
-        finalPhotoUrl = null;
-      }
+    if (newPhotoFile) {
+      finalPhotoUrl = await uploadToCloudinary(newPhotoFile, "myporto/projects");
+    } else if (deletePhotoExplicitly) {
+      finalPhotoUrl = null;
+    }
 
-      const updatedProjectResult = await tx.projects.update({
-        where: {
-          id: currentProject.id,
-        },
-        data: {
-          ...parsed.data,
-          photo: finalPhotoUrl,
-        },
-      });
-
-      return updatedProjectResult;
+    const updatedProject = await prisma.projects.update({
+      where: { id: currentProject.id, ownerId },
+      data: {
+        ...parsed.data,
+        photo: finalPhotoUrl,
+      },
     });
 
     return apiResponse(true, updatedProject, "Data berhasil diperbarui", 200);

@@ -3,7 +3,18 @@ import { NextResponse } from "next/server";
 
 export default withAuth(
   function middleware(request) {
-    if (request.nextUrl.pathname === "/admin") {
+    const pathname = request.nextUrl.pathname;
+    const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+
+    if (
+      (process.env.maintenance ?? process.env.MAINTENANCE)?.toLowerCase() === "true" &&
+      !isAdminRoute &&
+      pathname !== "/maintenance"
+    ) {
+      return NextResponse.rewrite(new URL("/maintenance", request.url));
+    }
+
+    if (pathname === "/admin") {
       return NextResponse.redirect(new URL("/admin/projects", request.url));
     }
 
@@ -11,7 +22,8 @@ export default withAuth(
   },
   {
     callbacks: {
-      authorized: ({ token }) => !!token,
+      authorized: ({ token, req }) =>
+        req.nextUrl.pathname.startsWith("/admin") ? !!token : true,
     },
     pages: {
       signIn: "/login",
@@ -20,5 +32,5 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };

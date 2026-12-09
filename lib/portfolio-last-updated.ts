@@ -1,22 +1,27 @@
 import prisma from "@/lib/prisma";
 
 export async function getPortfolioLastUpdated(ownerId: number | null): Promise<Date | null> {
-  const [user, about, projects, certificates, experiences, jobdesks, techStacks] =
-    await Promise.all([
-      ownerId
-        ? prisma.users.aggregate({ where: { id: ownerId }, _max: { createdAt: true, updatedAt: true } })
-        : Promise.resolve(null),
-      prisma.about.aggregate({ where: { ownerId }, _max: { createdAt: true, updatedAt: true } }),
-      prisma.projects.aggregate({ where: { ownerId }, _max: { createdAt: true, updatedAt: true } }),
-      prisma.certificates.aggregate({ where: { ownerId }, _max: { createdAt: true, updatedAt: true } }),
-      prisma.experiences.aggregate({ where: { ownerId }, _max: { createdAt: true, updatedAt: true } }),
-      prisma.jobdesk.aggregate({ where: { experiences: { ownerId } }, _max: { createdAt: true, updatedAt: true } }),
-      prisma.techStack.aggregate({ where: { ownerId }, _max: { createdAt: true, updatedAt: true } }),
-    ]);
+  const [result] = await prisma.$queryRaw<Array<{ lastUpdated: Date | null }>>`
+    SELECT MAX(timestamp_value) AS "lastUpdated"
+    FROM (
+      SELECT GREATEST("created_at", "updated_at") AS timestamp_value FROM "Users" WHERE "id" = ${ownerId}
+      UNION ALL
+      SELECT GREATEST("created_at", "updated_at") FROM "About" WHERE "owner_id" IS NOT DISTINCT FROM ${ownerId}
+      UNION ALL
+      SELECT GREATEST("created_at", "updated_at") FROM "Projects" WHERE "owner_id" IS NOT DISTINCT FROM ${ownerId}
+      UNION ALL
+      SELECT GREATEST("created_at", "updated_at") FROM "Certificates" WHERE "owner_id" IS NOT DISTINCT FROM ${ownerId}
+      UNION ALL
+      SELECT GREATEST("created_at", "updated_at") FROM "Experiences" WHERE "owner_id" IS NOT DISTINCT FROM ${ownerId}
+      UNION ALL
+      SELECT GREATEST(jd."created_at", jd."updated_at")
+      FROM "Jobdesk" jd
+      INNER JOIN "Experiences" e ON e."id" = jd."experiences_id"
+      WHERE e."owner_id" IS NOT DISTINCT FROM ${ownerId}
+      UNION ALL
+      SELECT GREATEST("created_at", "updated_at") FROM "TechStack" WHERE "owner_id" IS NOT DISTINCT FROM ${ownerId}
+    ) AS timestamps
+  `;
 
-  const timestamps = [user, about, projects, certificates, experiences, jobdesks, techStacks]
-    .flatMap((record) => record ? [record._max.createdAt, record._max.updatedAt] : [])
-    .filter((timestamp): timestamp is Date => timestamp !== null);
-
-  return timestamps.length ? new Date(Math.max(...timestamps.map((timestamp) => timestamp.getTime()))) : null;
+  return result?.lastUpdated ?? null;
 }

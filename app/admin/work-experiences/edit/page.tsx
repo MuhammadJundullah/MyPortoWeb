@@ -199,7 +199,7 @@ export default function EditWorkExperience() {
   }
 
   return (
-    <div className="sm:mx-auto sm:w-6xl flex flex-col justify-center text-black">
+    <div className="always-light-page sm:mx-auto sm:w-6xl flex flex-col justify-center text-[#1f2a2a]">
       <div>
         <BackButton href="/admin/work-experiences" />
       </div>

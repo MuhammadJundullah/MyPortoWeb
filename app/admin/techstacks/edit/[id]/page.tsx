@@ -70,7 +70,7 @@ export default function EditTechStack({
 
   if (!techstack) {
     return (
-      <div className="mx-auto w-full max-w-3xl px-4 py-6 dark:text-white sm:px-6">
+      <div className="always-light-page mx-auto w-full max-w-3xl px-4 py-6 text-[#1f2a2a] sm:px-6">
         <BackButton href="/admin/techstacks" />
         <p>Tool tidak ditemukan.</p>
       </div>
@@ -131,11 +131,11 @@ export default function EditTechStack({
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6 text-black sm:px-6">
+    <div className="always-light-page mx-auto w-full max-w-6xl px-4 py-6 text-[#1f2a2a] sm:px-6">
       <BackButton href="/admin/techstacks" />
-      <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-8">
-        <h1 className="mb-6 text-2xl font-semibold dark:text-white">Edit Tool</h1>
-        <div className="flex flex-col gap-6 dark:text-white">
+      <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <h1 className="mb-6 text-2xl font-semibold text-[#1f2a2a]">Edit Tool</h1>
+        <div className="flex flex-col gap-6 text-[#1f2a2a]">
           <TextInput
             id="techstack-name"
             label="Nama tool atau teknologi"
