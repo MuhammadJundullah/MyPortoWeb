@@ -127,7 +127,7 @@ export default function AddProject() {
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 sm:px-6">
+    <div className="always-light-page mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 sm:px-6">
       <div>
         <BackButton href="/admin/projects" />
       </div>
@@ -137,7 +137,7 @@ export default function AddProject() {
           <Loading />
         </div>
       ) : (
-        <form className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-8" onSubmit={handleSubmit}>
+        <form className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8" onSubmit={handleSubmit}>
           <div className="flex flex-col gap-8">
             <TextInput
               id="judul"

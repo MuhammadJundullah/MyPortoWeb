@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { logger } from "@/lib/logging/kafka";
 
 export function apiResponse(
   success: boolean,
@@ -14,7 +15,9 @@ export function handleError(
   message: string = "An error occurred",
   status: number = 500
 ) {
-  console.error(message, error);
+  logger.error(message, {
+    metadata: { error: error instanceof Error ? error.message : String(error) },
+  });
   return NextResponse.json(
     { success: false, data: null, message },
     { status }

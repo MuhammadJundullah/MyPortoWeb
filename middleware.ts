@@ -1,13 +1,39 @@
 import { withAuth } from "next-auth/middleware";
-import { NextResponse } from "next/server";
+import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
+
+function queueRequestLog(request: NextRequest, event: NextFetchEvent): void {
+  const traceId = crypto.randomUUID();
+  const secret = process.env.REQUEST_LOG_SECRET ?? process.env.NEXTAUTH_SECRET;
+
+  event.waitUntil(
+    fetch(new URL("/api/internal/request-log", request.url), {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-request-log-secret": secret ?? "",
+      },
+      body: JSON.stringify({
+        trace_id: traceId,
+        method: request.method,
+        path: request.nextUrl.pathname,
+        query: request.nextUrl.search,
+        user_agent: request.headers.get("user-agent"),
+      }),
+    }).catch(() => undefined)
+  );
+}
 
 export default withAuth(
-  function middleware(request) {
+  function middleware(request, event) {
     const pathname = request.nextUrl.pathname;
     const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+    const isApiRoute = pathname.startsWith("/api/");
+
+    queueRequestLog(request, event);
 
     if (
       (process.env.maintenance ?? process.env.MAINTENANCE)?.toLowerCase() === "true" &&
+      !isApiRoute &&
       !isAdminRoute &&
       pathname !== "/maintenance"
     ) {
@@ -32,5 +58,5 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  matcher: ["/((?!api/internal/request-log|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };

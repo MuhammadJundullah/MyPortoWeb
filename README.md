@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app)
 
+## Application log streaming (Kafka)
+
+Server-side errors handled by `lib/api-utils.ts` and logs emitted through `logger` are sent asynchronously as JSON to Kafka topic `app-logs`. Kafka failures are isolated from requests and reported directly to stderr, so the application continues running. Sensitive metadata keys (password, token, secret, API key, authorization, cookie, and private key) are redacted.
+
+Successful delivery confirmations appear as `[kafka-logger] delivered ...` in the server console. Set `KAFKA_DELIVERY_LOG=false` to disable these confirmations.
+
+Request logging is queued from middleware for page and API requests through the protected internal route `app/api/internal/request-log/route.ts`; the bridge is excluded from its own matcher to prevent recursion. Configure `REQUEST_LOG_SECRET` (or use `NEXTAUTH_SECRET`) for the bridge.
+
+Copy `.env.example` to `.env` and adjust the values. `KAFKA_LOG_LEVEL` accepts `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`; the default is `INFO`. The reusable consumer in `lib/logging/kafka-consumer.ts` retries failed processing with exponential backoff and publishes exhausted messages to `app-logs-dlq`.
+
+Run the connection and delivery smoke test with `npm run test:kafka` after Kafka credentials/network access are configured. Use `logger.info("message", { traceId, metadata })` from server code; do not put secrets in metadata.
+
 ## Getting Started
 
 First, run the development server:
