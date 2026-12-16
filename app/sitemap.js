@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
-import { siteUrl } from "@/lib/site-url";
+
+const siteUrl = "https://myporfolioo.vercel.app";
 
 export default async function sitemap() {
   const baseUrl = siteUrl;
