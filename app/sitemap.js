@@ -3,7 +3,7 @@ import prisma from "@/lib/prisma";
 export default async function sitemap() {
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.BASE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://myporto.vercel.app");
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://myporfolioo.vercel.app");
   const baseUrl = configuredUrl.replace(/\/$/, "");
 
   const [users, projects] = await Promise.all([

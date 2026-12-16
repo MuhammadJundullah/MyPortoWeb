@@ -61,7 +61,7 @@ export default function Home() {
           <div className="relative rounded-[2rem] border border-white bg-white p-4 shadow-[0_18px_55px_rgba(27,46,43,0.08)] sm:p-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-rose-400" /><span className="size-2.5 rounded-full bg-amber-300" /><span className="size-2.5 rounded-full bg-emerald-400" /></div>
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500">myporto.vercel.app/namakamu</span>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500">myporfolioo.vercel.app/namakamu</span>
             </div>
             <div className="px-2 pb-3 pt-7 sm:px-4">
               <div className="flex items-center gap-4">
@@ -83,7 +83,7 @@ export default function Home() {
             </div>
           </div>
           <div className="absolute -bottom-5 -left-4 rounded-2xl border border-[#edf0ee] bg-white px-4 py-3 shadow-lg sm:-left-8">
-            <p className="text-xs text-slate-500">Alamat portofolio</p><p className="mt-0.5 text-sm font-semibold text-slate-800">myporto.vercel.app/namakamu</p>
+            <p className="text-xs text-slate-500">Alamat portofolio</p><p className="mt-0.5 text-sm font-semibold text-slate-800">myporfolioo.vercel.app/namakamu</p>
           </div>
         </div>
       </section>
