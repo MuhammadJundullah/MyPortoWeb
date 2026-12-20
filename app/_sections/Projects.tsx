@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
+
 import Link from "next/link";
 import Image from "next/image";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
-import type { ProjectsType } from "@/lib/type";
+type ProjectsType = { id: string; judul: string; tech: string | null; photo: string | null };
 import CustomAnimatedContent from "@/app/_components/AnimatedContent/CustomAnimateContent";
 
 interface Props {
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function Projects({ data, username }: Props) {
-  const [projects] = useState<ProjectsType[]>(data);
+  const projects = data;
 
   return (
     <section id="projects">

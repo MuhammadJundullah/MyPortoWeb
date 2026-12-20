@@ -1,3 +1,4 @@
+import { readPagination } from "@/lib/pagination";
 import { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { apiResponse, handleError } from "@/lib/api-utils";
@@ -9,9 +10,11 @@ const educationSchema = z.object({ name: z.string().optional(), school: z.string
 
 export async function GET(req: NextRequest) {
   try {
+    const pagination = readPagination(req.nextUrl.searchParams);
+    if (!pagination) return handleError(null, "Invalid skip or take", 400);
     const ownerId = await getReadOwnerId(req);
     if (ownerId === undefined) return handleError(null, "Portfolio tidak ditemukan.", 404);
-    const educations = await prisma.educations.findMany({ where: { ownerId }, orderBy: { id: "desc" } });
+    const educations = await prisma.educations.findMany({ ...pagination, where: { ownerId }, orderBy: { id: "desc" } });
     return apiResponse(true, educations, "Educations fetched successfully.", 200);
   } catch (error) { return handleError(error, "Error fetching educations"); }
 }

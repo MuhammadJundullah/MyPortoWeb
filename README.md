@@ -6,7 +6,9 @@ Server-side errors handled by `lib/api-utils.ts` and logs emitted through `logge
 
 Successful delivery confirmations appear as `[kafka-logger] delivered ...` in the server console. Set `KAFKA_DELIVERY_LOG=false` to disable these confirmations.
 
-Request logging is queued from middleware for page and API requests through the protected internal route `app/api/internal/request-log/route.ts`; the bridge is excluded from its own matcher to prevent recursion. Configure `REQUEST_LOG_SECRET` (or use `NEXTAUTH_SECRET`) for the bridge.
+Node.js middleware queues one Kafka event per matched request via waitUntil, with method and pathname only. No internal HTTP call is required.
+
+List APIs accept optional skip and take (1–100). Omitting both preserves full-list responses.
 
 Copy `.env.example` to `.env` and adjust the values. `KAFKA_LOG_LEVEL` accepts `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`; the default is `INFO`. The reusable consumer in `lib/logging/kafka-consumer.ts` retries failed processing with exponential backoff and publishes exhausted messages to `app-logs-dlq`.
 

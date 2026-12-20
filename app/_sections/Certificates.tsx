@@ -3,7 +3,7 @@
 import { useState } from "react";
 import * as React from "react";
 import Image from "next/image";
-import type { CertificatesType } from "@/lib/type";
+type CertificatesType = { id: number; name: string; desc: string; date: string; site: string; photo: string | null };
 import CustomAnimatedContent from "@/app/_components/AnimatedContent/CustomAnimateContent";
 import ImageModal from "@/app/_components/ImageModal/ImageModal";
 
@@ -12,7 +12,7 @@ interface CertificatesProps {
 }
 
 export default function CertificatesComponent({ data }: CertificatesProps) {
-  const [certificates] = useState<CertificatesType[]>(data);
+  const certificates = data;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedAlt, setSelectedAlt] = useState<string | null>(null);
   const [selectedSite, setSelectedSite] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
                 const finalDirection = "vertical";
                 const finalDistance = animationDistance;
 
-                const imageUrl = `${certificate.photo}`;
+                const imageUrl = certificate.photo || "";
 
                 return (
                   <div

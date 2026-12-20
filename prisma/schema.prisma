@@ -22,7 +22,7 @@ model Projects {
   createdAt DateTime? @default(now()) @map("created_at")
   updatedAt DateTime? @default(now()) @updatedAt @map("updated_at")
 
-  @@index([ownerId])
+  @@index([ownerId, status(sort: Desc), judul, id])
 }
 
 model Certificates {
@@ -38,7 +38,7 @@ model Certificates {
   createdAt DateTime? @default(now()) @map("created_at")
   updatedAt DateTime? @default(now()) @updatedAt @map("updated_at")
 
-  @@index([ownerId])
+  @@index([ownerId, status(sort: Desc), id(sort: Desc)])
 }
 
 model Educations {
@@ -50,7 +50,7 @@ model Educations {
   ownerId Int?   @map("owner_id")
   owner   Users? @relation(fields: [ownerId], references: [id], onDelete: SetNull)
 
-  @@index([ownerId])
+  @@index([ownerId, id])
 }
 
 model Experiences {
@@ -65,7 +65,7 @@ model Experiences {
   createdAt    DateTime? @default(now()) @map("created_at")
   updatedAt    DateTime? @default(now()) @updatedAt @map("updated_at")
 
-  @@index([ownerId])
+  @@index([ownerId, id])
 }
 
 model Jobdesk {
@@ -112,7 +112,7 @@ model TechStack {
   createdAt   DateTime? @default(now()) @map("created_at")
   updatedAt   DateTime? @default(now()) @updatedAt @map("updated_at")
 
-  @@index([ownerId])
+  @@index([ownerId, name])
 }
 
 model About {

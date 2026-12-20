@@ -1,5 +1,4 @@
 import { v2 as cloudinary } from "cloudinary";
-import { Readable } from "stream";
 
 if (process.env.CLOUDINARY_URL) {
   cloudinary.config({
@@ -7,14 +6,6 @@ if (process.env.CLOUDINARY_URL) {
   });
 } else {
   console.error("CLOUDINARY_URL environment variable is required");
-}
-
-async function streamToBuffer(stream: Readable): Promise<Buffer> {
-  const chunks: Uint8Array[] = [];
-  for await (const chunk of stream) {
-    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
-  }
-  return Buffer.concat(chunks);
 }
 
 export async function uploadToCloudinary(

@@ -15,7 +15,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const parsedOwnerId = Number(token?.id);
   const ownerId = Number.isInteger(parsedOwnerId) && parsedOwnerId > 0 ? parsedOwnerId : null;
   const [profile, lastUpdated] = await Promise.all([
-    ownerId ? prisma.users.findUnique({ where: { id: ownerId }, select: { name: true } }) : null,
+    ownerId ? prisma.users.findUnique({ where: { id: ownerId }, select: { name: true, username: true } }) : null,
     ownerId ? getPortfolioLastUpdated(ownerId) : null,
   ]);
 
@@ -23,7 +23,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <main className="admin-shell mx-5 flex min-h-screen flex-col py-5 sm:mx-10">
       <div className="mx-auto w-full max-w-6xl sm:px-4">
         <div className="flex items-end">
-          <NavMenu />
+          <NavMenu username={profile?.username} />
         </div>
         <div className="border-b border-gray-300 lg:w-full sm:block md:block lg:block hidden mt-5" />
       </div>

@@ -104,7 +104,7 @@ const ManageProjects = () => {
       });
 
       if (!response.ok) throw new Error();
-      await handleRefresh();
+      setProjects((items) => items.filter((item) => item.id !== id));
       showToast("Proyek berhasil dihapus.", "success");
     } catch {
       showToast("Gagal menghapus proyek.", "error");

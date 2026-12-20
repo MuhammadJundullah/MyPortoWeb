@@ -38,7 +38,6 @@ const ManageWorkExperiences = () => {
   const [error, setError] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [isRevalidating, setRevalidating] = useState(false);
-  const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Handle search shortcut
   useEffect(() => {
@@ -98,24 +97,6 @@ const ManageWorkExperiences = () => {
   }, [searchKeyword, handleSearch]);
 
   // Refresh data
-  const handleRefresh = async () => {
-    setIsRefreshing(true);
-    setIsLoading(true);
-    try {
-      const response = await fetch("/api/work-experiences");
-      const result = await response.json();
-
-      if (result.success) {
-        setExperiences(result.data);
-        setFilteredExperiences(result.data);
-      }
-    } catch {
-      showToast("Gagal memuat ulang data pengalaman kerja.", "error");
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  };
 
   // Delete work experience
   const handleDelete = async (experienceId: number) => {
@@ -137,7 +118,7 @@ const ManageWorkExperiences = () => {
       const result = await response.json();
 
       if (result.success) {
-        await handleRefresh();
+        setExperiences((items) => items.filter((item) => item.experience_id !== experienceId));
         showToast("Pengalaman kerja berhasil dihapus.", "success");
       } else {
         throw new Error();
@@ -199,7 +180,7 @@ const ManageWorkExperiences = () => {
         ref={searchInputRef}
         setSearchKeyword={setSearchKeyword}
         isRevalidating={isRevalidating}
-        isRefreshing={isRefreshing}
+        isRefreshing={false}
         handleRevalidate={handleRevalidate}
         newLink="/admin/work-experiences/add"
       />

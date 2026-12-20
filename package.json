@@ -8,7 +8,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test:kafka": "node scripts/kafka-test.mjs",
     "postinstall": "prisma generate"
   },
@@ -25,6 +25,7 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-toast": "^1.2.14",
     "@radix-ui/react-tooltip": "^1.2.7",
+    "@types/sanitize-html": "^2.16.2",
     "bcryptjs": "^3.0.2",
     "class-variance-authority": "^0.7.1",
     "cloudinary": "^2.6.1",
@@ -41,6 +42,7 @@
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.56.4",
     "react-icons": "^5.5.0",
+    "sanitize-html": "^2.19.0",
     "tailwind-merge": "^3.3.0",
     "zod": "^3.25.34"
   },

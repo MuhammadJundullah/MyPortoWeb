@@ -26,7 +26,6 @@ const ManageTechstacks = () => {
   const [searchKeyword, setSearchKeyword] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [isRefreshing, setIsRefreshing] = useState(false);
   const [isRevalidating, setRevalidating] = useState(false);
 
   // handle search shortcut
@@ -78,22 +77,6 @@ const ManageTechstacks = () => {
     return () => clearTimeout(timer);
   }, [searchKeyword, handleSearch]);
 
-  const handleRefresh = async () => {
-    setIsRefreshing(true);
-    setIsLoading(true);
-    try {
-      const response = await fetch("/api/techstacks");
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      setTechstacks(data.data);
-      setFilteredTechstacks(data.data);
-    } catch {
-      showToast("Gagal memuat ulang data alat dan teknologi.", "error");
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Yakin ingin menghapus alat dan teknologi ini?")) return;
@@ -105,7 +88,7 @@ const ManageTechstacks = () => {
       });
 
       if (!response.ok) throw new Error();
-      await handleRefresh();
+      setTechstacks((items) => items.filter((item) => item.id !== id));
       showToast("Alat dan teknologi berhasil dihapus.", "success");
     } catch {
       showToast("Gagal menghapus alat dan teknologi.", "error");
@@ -149,7 +132,7 @@ const ManageTechstacks = () => {
         setSearchKeyword={setSearchKeyword}
         ref={searchInputRef}
         isRevalidating={isRevalidating}
-        isRefreshing={isRefreshing}
+        isRefreshing={false}
         handleRevalidate={handleRevalidate}
         newLink="/admin/techstacks/add"
       />

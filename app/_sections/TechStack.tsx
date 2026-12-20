@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { TechStackType } from "@/lib/type";
+type TechStackType = { id: number; name: string; image: string };
 
 interface TechStackProps {
   data: TechStackType[];

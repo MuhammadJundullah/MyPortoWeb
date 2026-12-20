@@ -1,3 +1,4 @@
+import { readPagination } from "@/lib/pagination";
 import { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -69,6 +70,8 @@ export async function POST(req: NextRequest) {
 // --- GET /api/projects ---
 export async function GET(req: NextRequest) {
   try {
+    const pagination = readPagination(req.nextUrl.searchParams);
+    if (!pagination) return handleError(null, "Invalid skip or take", 400);
     const searchParams = req.nextUrl.searchParams;
     const id = searchParams.get("id");
     const category = searchParams.get("category");
@@ -97,9 +100,9 @@ export async function GET(req: NextRequest) {
     if (status) whereClause.status = status;
     if (ownerId === null || viewerOwnerId !== ownerId) whereClause.status = "published";
 
-    const projectsData = await prisma.projects.findMany({
+    const projectsData = await prisma.projects.findMany({ ...pagination,
       where: whereClause,
-      orderBy: [{ status: "desc" }, { judul: "asc" }],
+      orderBy: [{ status: "desc" }, { judul: "asc" }, { id: "asc" }],
     });
 
     if (!projectsData.length) {

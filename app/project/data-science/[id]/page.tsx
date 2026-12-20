@@ -1,3 +1,4 @@
+import { sanitizeEmbed } from "@/lib/embed";
 import React from "react";
 import Link from "next/link";
 import { fetchDataFromAPI } from "@/lib/actions";
@@ -130,7 +131,7 @@ export default async function Page({ params, searchParams }: {
             <div className="rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
               <div
                 className="w-full min-h-[400px] bg-white dark:bg-gray-900"
-                dangerouslySetInnerHTML={{ __html: item.site }}
+                dangerouslySetInnerHTML={{ __html: sanitizeEmbed(item.site) }}
               />
             </div>
           </div>

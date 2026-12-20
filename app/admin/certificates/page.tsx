@@ -107,7 +107,7 @@ const ManageCertificates = () => {
       });
 
       if (!response.ok) throw new Error();
-      await handleRefresh();
+      setCertificates((items) => items.filter((item) => item.id !== id));
       showToast("Sertifikat berhasil dihapus.", "success");
     } catch {
       showToast("Gagal menghapus sertifikat.", "error");

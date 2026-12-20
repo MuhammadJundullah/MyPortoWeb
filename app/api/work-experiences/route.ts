@@ -1,3 +1,4 @@
+import { readPagination } from "@/lib/pagination";
 import prisma from "@/lib/prisma";
 import { NextRequest } from "next/server";
 import { apiResponse, handleError } from "@/lib/api-utils";
@@ -5,16 +6,16 @@ import { getOwnerId, getReadOwnerId } from "@/lib/portfolio-owner";
 
 export async function GET(req: NextRequest) {
   try {
+    const pagination = readPagination(req.nextUrl.searchParams);
+    if (!pagination) return handleError(null, "Invalid skip or take", 400);
     const ownerId = await getReadOwnerId(req);
     if (ownerId === undefined) return handleError(null, "Portfolio tidak ditemukan.", 404);
     const { searchParams } = new URL(req.url);
-    const skip = searchParams.get("skip");
-    const take = searchParams.get("take");
+    const id = searchParams.get("experience_id");
+    if (id !== null && !/^[1-9]\d{0,8}$/.test(id)) return handleError(null, "Invalid ID", 400);
 
-    const experiences = await prisma.experiences.findMany({
-      where: { ownerId },
-      skip: skip ? parseInt(skip) : undefined,
-      take: take ? parseInt(take) : undefined,
+    const experiences = await prisma.experiences.findMany({ ...pagination,
+      where: { ownerId, id: id ? Number(id) : undefined },
       orderBy: { id: "desc" },
       select: {
         id: true,

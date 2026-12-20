@@ -17,7 +17,7 @@ const eslintConfig = [
       "**/build/**",
       "**/.next/**",
       "**/*.config.js",
-      "**/lib/**",
+      "next-env.d.ts",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),

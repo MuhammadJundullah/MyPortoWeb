@@ -82,7 +82,7 @@ export default function ManageEducations() {
       });
       if (!response.ok) throw new Error();
 
-      await refresh();
+      setItems((items) => items.filter((item) => item.id !== id));
       showToast("Data pendidikan berhasil dihapus.", "success");
     } catch {
       showToast("Gagal menghapus data pendidikan.", "error");

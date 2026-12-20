@@ -1,3 +1,4 @@
+import { readPagination } from "@/lib/pagination";
 import { v2 as cloudinary } from "cloudinary";
 import prisma from "@/lib/prisma";
 import { NextRequest } from "next/server";
@@ -29,6 +30,8 @@ const patchCertificateSchema = z.object({
 
 export async function GET(req: NextRequest) {
   try {
+    const pagination = readPagination(req.nextUrl.searchParams);
+    if (!pagination) return handleError(null, "Invalid skip or take", 400);
     const searchParams = req.nextUrl.searchParams;
     const status = searchParams.get("status");
     const idParam = searchParams.get("id");
@@ -40,12 +43,13 @@ export async function GET(req: NextRequest) {
     if (idParam && (!Number.isInteger(id) || (ownerId !== null && viewerOwnerId !== ownerId))) {
       return handleError(null, "Certificate not found.", 404);
     }
-    const certificates = await prisma.certificates.findMany({
+    const certificates = await prisma.certificates.findMany({ ...pagination,
       where: { ownerId, id, status: ownerId !== null && viewerOwnerId === ownerId ? (status || undefined) : "published" },
       orderBy: [
         {
           status: "desc",
         },
+        { id: "desc" },
       ],
     });
 

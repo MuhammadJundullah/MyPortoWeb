@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 
@@ -13,9 +12,7 @@ const items = [
   ["Education", "/admin/educations"],
 ];
 
-export default function NavMenu() {
-  const [username, setUsername] = useState("");
-  useEffect(() => { fetch("/api/auth/session").then(r => r.json()).then(s => setUsername(s?.user?.username || "")); }, []);
+export default function NavMenu({ username }: { username?: string }) {
   return <nav className="w-full rounded-[1.75rem] bg-[#0F3D3E] p-5 text-white shadow-[0_16px_42px_rgba(15,61,62,0.14)] sm:p-7">
     <div className="flex flex-wrap items-center justify-between gap-4">
       <Link href="/admin/projects" className="text-2xl font-bold tracking-tight sm:text-3xl">MyPorto Dashboard</Link>

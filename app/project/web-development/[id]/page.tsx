@@ -3,9 +3,7 @@ import Link from "next/link";
 import { fetchDataFromAPI } from "@/lib/actions";
 import Image from "next/image";
 import { FaArrowLeft } from "react-icons/fa";
-import { ProjectsType } from "@/lib/type";
 import { notFound } from "next/navigation";
-import prisma from "@/lib/prisma";
 import Footer from "@/app/_sections/Footer";
 import { getPortfolioLastUpdated } from "@/lib/portfolio-last-updated";
 
@@ -16,27 +14,10 @@ export default async function Page({ params, searchParams }: {
   const { username } = await searchParams;
 
   const res = await fetchDataFromAPI(id, username);
-  const profile = username
-    ? await prisma.users.findUnique({
-        where: { username: username.toLowerCase() },
-        select: { id: true, name: true, instagram: true, twitter: true },
-      })
-    : null;
+  const item = res.data[0];
+  if (!item) notFound();
+  const profile = res.owner;
   const lastUpdated = await getPortfolioLastUpdated(profile?.id ?? null);
-  const data: ProjectsType[] = res.data;
-
-  if (
-    !data ||
-    (typeof data === "object" &&
-      "message" in data &&
-      data.message === "Project not found") ||
-    (Array.isArray(data) && data.length === 0) ||
-    !Array.isArray(data)
-  ) {
-    notFound();
-  }
-
-  const item = data[0];
 
   return (
     <>

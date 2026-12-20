@@ -57,7 +57,7 @@ export default function EditWorkExperience() {
       if (experience.company_name) return;
 
       try {
-        const response = await fetch("/api/work-experiences");
+        const response = await fetch(`/api/work-experiences?experience_id=${encodeURIComponent(experienceId!)}`);
         const result = await response.json();
 
         if (result.success) {

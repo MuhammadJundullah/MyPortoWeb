@@ -65,7 +65,7 @@ export function sanitizeLogMetadata(metadata?: Record<string, unknown>): Record<
   return metadata ? (sanitize(metadata) as Record<string, unknown>) : undefined;
 }
 
-function getConfig() {
+function createConfig() {
   const brokers = env("KAFKA_BROKERS", "altaria.proxy.rlwy.net:12077")
     .split(",")
     .map((broker) => broker.trim())
@@ -90,11 +90,16 @@ function getConfig() {
       retry: {
         retries: parsePositiveInt("KAFKA_RETRIES", 5),
         initialRetryTime: parsePositiveInt("KAFKA_INITIAL_RETRY_DELAY_MS", 250),
-        factor: 2,
+        multiplier: 2,
       },
       logLevel: logLevel.NOTHING,
     }),
   };
+}
+
+let configCache: ReturnType<typeof createConfig> | undefined;
+function getConfig() {
+  return configCache ??= createConfig();
 }
 
 let producer: Producer | undefined;
@@ -102,8 +107,7 @@ let connectPromise: Promise<Producer> | undefined;
 
 function safeProducerFailure(error: unknown): void {
   // Deliberately write directly to stderr: this path must never call the application logger.
-  const message = error instanceof Error ? error.message : String(error);
-  process.stderr.write(`[kafka-logger] delivery failed: ${message}\n`);
+  process.stderr.write(`[kafka-logger] delivery failed: ${error instanceof Error ? error.name : "unknown"}\n`);
 }
 
 function reportDelivery(topic: string, traceId: string): void {
@@ -137,13 +141,21 @@ export function createLog(level: LogLevel, message: string, options: LogOptions 
   };
 }
 
-export function log(level: LogLevel, message: string, options: LogOptions = {}): void {
+export async function log(level: LogLevel, message: string, options: LogOptions = {}): Promise<void> {
+  try {
+    await deliver(level, message, options);
+  } catch (error) {
+    safeProducerFailure(error);
+  }
+}
+
+async function deliver(level: LogLevel, message: string, options: LogOptions) {
   const config = getConfig();
   if (!config.enabled || LEVELS[level] < LEVELS[config.minLevel]) return;
 
   const payload = createLog(level, message, options);
   const onDelivery = options.onDelivery;
-  void getProducer()
+  await getProducer()
     .then((connectedProducer) => connectedProducer.send({
       topic: config.topic,
       messages: [{ key: payload.trace_id, value: JSON.stringify(payload) }],

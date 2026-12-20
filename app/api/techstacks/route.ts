@@ -1,3 +1,4 @@
+import { readPagination } from "@/lib/pagination";
 import { NextRequest } from "next/server";
 import prisma from "@/lib/prisma";
 import { apiResponse, handleError } from "@/lib/api-utils";
@@ -51,6 +52,8 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const pagination = readPagination(req.nextUrl.searchParams);
+    if (!pagination) return handleError(null, "Invalid skip or take", 400);
     const searchParams = req.nextUrl.searchParams;
     const filter = searchParams.get("filter");
     const strId = searchParams.get("id");
@@ -68,9 +71,11 @@ export async function GET(req: NextRequest) {
     }
 
     if (filter) {
-      const selectClause = filter;
+      const field = z.enum(["id", "name", "image", "description", "createdAt", "updatedAt"]).safeParse(filter);
+      if (!field.success) return handleError(null, "Invalid filter", 400);
+      const selectClause = field.data;
 
-      const techStack = await prisma.techStack.findMany({
+      const techStack = await prisma.techStack.findMany({ ...pagination, orderBy: { id: "asc" },
         where: { ownerId },
         select: { [selectClause]: true },
       });
@@ -78,7 +83,7 @@ export async function GET(req: NextRequest) {
       return apiResponse(true, techStack, "TechStack fetched successfully.", 200);
     }
 
-    const techStack = await prisma.techStack.findMany({ where: { ownerId } });
+    const techStack = await prisma.techStack.findMany({ ...pagination, orderBy: { id: "asc" }, where: { ownerId } });
 
     return apiResponse(true, techStack, "TechStack fetched successfully.", 200);
   } catch (error) {
@@ -96,7 +101,8 @@ export async function DELETE(req: NextRequest) {
     const searchParams = req.nextUrl.searchParams;
     let id = searchParams.get("id");
 
-    const newId = id != null ? parseInt(id, 10) : undefined;
+    if (!id || !/^[1-9]\d{0,8}$/.test(id)) return handleError(null, "Invalid ID", 400);
+    const newId = Number(id);
 
     const techstackToDelete = await prisma.techStack.findFirst({
       where: { id: newId, ownerId },
