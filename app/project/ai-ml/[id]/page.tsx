@@ -1,8 +1,8 @@
 import React from "react";
-import Link from "next/link";
+import ProjectLayout from "../../_components/ProjectLayout";
 import { fetchDataFromAPI } from "@/lib/actions";
 import Image from "next/image";
-import { FaArrowLeft, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import { ProjectsType } from "@/lib/type";
 import { notFound } from "next/navigation";
 
@@ -29,17 +29,7 @@ export default async function Page({ params, searchParams }: {
   const item = data[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 sm:rounded-xl sm:my-10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Header */}
-        <div className="flex items-center mb-8">
-          <Link
-            href={username ? "/" + username + "#projects" : "/#projects"}
-            className="group flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-200">
-            <FaArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span className="ml-2 font-medium">Back to Projects</span>
-          </Link>
-        </div>
+    <ProjectLayout username={username} className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 sm:rounded-xl sm:my-10" containerClass="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {/* Project Content */}
         <article className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-xl overflow-hidden">
@@ -51,6 +41,7 @@ export default async function Page({ params, searchParams }: {
               }
               alt={item.judul || "Project image"}
               fill
+              sizes="(max-width: 1023px) 95vw, 740px"
               className="object-cover"
               priority
             />
@@ -140,8 +131,7 @@ export default async function Page({ params, searchParams }: {
             </div>
           </div>
         </article>
-      </div>
-    </div>
+    </ProjectLayout>
   );
 }
 

@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 type TechStackType = { id: number; name: string; image: string };
 

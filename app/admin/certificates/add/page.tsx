@@ -1,36 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import Loading from "@/app/_components/Loading";
 import BackButton from "@/app/admin/_components/BackButton";
-import TextInput from "@/app/admin/_components/TextInput";
 import PhotoUpload from "@/app/admin/_components/PhotoUpload";
-import DateInput from "../../_components/DateInput";
-import SelectInput from "../../_components/SelectInput";
-import SubmitButton from "../../_components/SubmitButton";
+import CertificateFields from "@/app/admin/_components/CertificateFields";
+import AdminForm from "@/app/admin/_components/AdminForm";
 
 export default function AddCertificate() {
   const { toast, showToast } = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const submitRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-        e.preventDefault();
-        submitRef.current?.click();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
 
   const [certificate, setCertificate] = useState({
     name: "",
@@ -57,7 +41,7 @@ export default function AddCertificate() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setCertificate((prev) => ({ ...prev, [name]: value }));
@@ -110,10 +94,6 @@ export default function AddCertificate() {
     }
   };
 
-  const statusOptions = [
-    { value: "published", label: "Published" },
-    { value: "archived", label: "Archived" },
-  ];
 
   return (
     <div className="sm:mx-auto sm:w-6xl flex flex-col justify-center text-black">
@@ -126,30 +106,8 @@ export default function AddCertificate() {
           <Loading />
         </div>
       ) : (
-        <form className="py-3" onSubmit={handleSubmit}>
-          <div className="flex flex-col gap-8">
-            <TextInput
-              id="name"
-              label="Nama Sertifikat"
-              type="text"
-              name="name"
-              value={certificate.name}
-              onChange={handleChange}
-              placeholder="Udemy Certification"
-              required
-            />
-
-            <TextInput
-              id="desc"
-              label="Deskripsi"
-              type="text"
-              name="desc"
-              value={certificate.desc}
-              onChange={handleChange}
-              placeholder="Learning Data Science, Machine Learning, AI on Telkom University"
-              required
-            />
-
+        <AdminForm label="Tambah Sertifikat" onSubmit={handleSubmit} className="py-3">
+          <CertificateFields certificate={certificate} onChange={handleChange}>
             <PhotoUpload
               id="photo"
               label="Foto Sertifikat"
@@ -159,41 +117,8 @@ export default function AddCertificate() {
               hint="*Hanya format .png atau .jpeg, max. 2 MB"
               required
             />
-
-            <DateInput
-              id="certificate-date"
-              label="Tanggal sertifikat diperoleh"
-              name="date"
-              value={certificate.date}
-              onChange={handleChange}
-              required
-            />
-
-            <TextInput
-              id="site"
-              label="Site (misalnya url verifikasi sertifikat, boleh link drive. dsb)"
-              type="text"
-              name="site"
-              value={certificate.site}
-              onChange={handleChange}
-              placeholder="http://example.com/certificate.pdf"
-              required
-            />
-
-            <SelectInput
-              id="status"
-              label="Status"
-              name="status"
-              value={certificate.status}
-              onChange={handleChange}
-              options={statusOptions}
-              placeholder="Pilih status"
-              required
-            />
-          </div>
-
-          <SubmitButton label="Tambah Sertifikat" onClick={handleSubmit} />
-        </form>
+          </CertificateFields>
+        </AdminForm>
       )}
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>

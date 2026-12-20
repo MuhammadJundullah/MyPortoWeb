@@ -1,36 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import Loading from "@/app/_components/Loading";
-import TextInput from "../../_components/TextInput";
 import PhotoUpload from "../../_components/PhotoUpload";
-import TextAreaInput from "../../_components/TextAreaInput";
-import SelectInput from "../../_components/SelectInput";
 import BackButton from "../../_components/BackButton";
-import SubmitButton from "../../_components/SubmitButton";
+import ProjectFields from "@/app/admin/_components/ProjectFields";
+import AdminForm from "@/app/admin/_components/AdminForm";
 
 export default function AddProject() {
   const { toast, showToast } = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const submitRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-        e.preventDefault();
-        submitRef.current?.click();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
 
   const [project, setProject] = useState({
     judul: "",
@@ -121,10 +105,6 @@ export default function AddProject() {
     }
   };
 
-  const statusOptions = [
-    { value: "published", label: "Published" },
-    { value: "archived", label: "Archived" },
-  ];
 
   return (
     <div className="always-light-page mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 sm:px-6">
@@ -137,19 +117,8 @@ export default function AddProject() {
           <Loading />
         </div>
       ) : (
-        <form className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8" onSubmit={handleSubmit}>
-          <div className="flex flex-col gap-8">
-            <TextInput
-              id="judul"
-              label="Nama Proyek"
-              type="text"
-              name="judul"
-              value={project.judul}
-              onChange={handleChange}
-              placeholder="Nama Proyek"
-              required
-            />
-
+        <AdminForm label="Tambah proyek" onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+          <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
             <PhotoUpload
               id="image"
               label="Lampirkan Foto"
@@ -158,40 +127,8 @@ export default function AddProject() {
               accept="image/png, image/jpeg"
               hint="*Hanya format .png atau .jpeg"
             />
-
-            <SelectInput
-              id="status"
-              label="Status"
-              name="status"
-              value={project.status}
-              onChange={handleChange}
-              options={statusOptions}
-              placeholder="Pilih status"
-              required
-            />
-
-            <TextAreaInput
-              id="desc"
-              label="Description (bisa pakai tag HTML)"
-              name="desc"
-              value={project.desc}
-              onChange={handleTextareaChange}
-              placeholder="Project Description."
-              required
-            />
-            <TextInput
-              id="tech"
-              label="Tools yang digunakan (pisahkan dengan koma)"
-              type="text"
-              name="tech"
-              value={project.tech}
-              onChange={handleChange}
-              placeholder="React, TypeScript, PostgreSQL"
-            />
-          </div>
-
-          <SubmitButton label="Tambah proyek" onClick={handleSubmit} />
-        </form>
+          </ProjectFields>
+        </AdminForm>
       )}
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>

@@ -4,12 +4,9 @@ import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/_components/Loading";
 import BackButton from "@/app/admin/_components/BackButton";
-import TextInput from "@/app/admin/_components/TextInput";
-import TextAreaInput from "@/app/admin/_components/TextAreaInput";
 import UpdatePhotoInput from "@/app/admin/_components/UpdatePhotoInput";
-import DateInput from "@/app/admin/_components/DateInput";
-import SelectInput from "@/app/admin/_components/SelectInput";
-import SubmitButton from "@/app/admin/_components/SubmitButton";
+import CertificateFields from "@/app/admin/_components/CertificateFields";
+import AdminForm from "@/app/admin/_components/AdminForm";
 import { Toast } from "@/app/login/_components/Toast";
 import { useToast } from "@/hooks/use-toast";
 import type { CertificatesType } from "@/lib/type";
@@ -63,21 +60,14 @@ export default function EditCertificate({ params }: { params: Promise<{ id: stri
   const change = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setCertificate((current) => current ? { ...current, [event.target.name]: event.target.value } : current);
   };
-  const statusOptions = [{ value: "published", label: "Published" }, { value: "archived", label: "Archived" }];
 
   return <div className="always-light-page mx-auto w-full max-w-6xl px-4 py-6 text-[#1f2a2a] sm:px-6">
     <BackButton href="/admin/certificates" />
-    <form onSubmit={handleSubmit} className="mt-4 rounded-2xl border border-gray-200 bg-white p-5 text-[#1f2a2a] shadow-sm sm:p-8">
-      <div className="flex flex-col gap-6">
-        <TextInput id="name" label="Nama Sertifikat" type="text" name="name" value={certificate.name} onChange={change} placeholder="Nama sertifikat" required />
-        <TextAreaInput id="desc" label="Deskripsi" name="desc" value={certificate.desc} onChange={change} placeholder="Deskripsi sertifikat" required />
-        <UpdatePhotoInput id="photo" label="Ubah Foto" name="photo" image={certificate.photo} alt={certificate.name} onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
-        <DateInput id="date" label="Tanggal sertifikat diperoleh" name="date" value={certificate.date} onChange={change} required />
-        <TextInput id="site" label="Link verifikasi sertifikat" type="url" name="site" value={certificate.site} onChange={change} placeholder="https://example.com" required />
-        <SelectInput id="status" label="Status" name="status" value={certificate.status} onChange={change} options={statusOptions} required />
-      </div>
-      <SubmitButton label="Simpan Perubahan" onClick={() => {}} />
-    </form>
+    <AdminForm label="Simpan Perubahan" onSubmit={handleSubmit} className="mt-4 rounded-2xl border border-gray-200 bg-white p-5 text-[#1f2a2a] shadow-sm sm:p-8">
+      <CertificateFields certificate={certificate} onChange={change} editing>
+            <UpdatePhotoInput id="photo" label="Ubah Foto" name="photo" image={certificate.photo} alt={certificate.name} onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
+          </CertificateFields>
+        </AdminForm>
     {toast && <Toast message={toast.message} type={toast.type} />}
   </div>;
 }

@@ -1,8 +1,8 @@
 import { sanitizeEmbed } from "@/lib/embed";
 import React from "react";
-import Link from "next/link";
+import ProjectLayout from "../../_components/ProjectLayout";
 import { fetchDataFromAPI } from "@/lib/actions";
-import { FaArrowLeft, FaGithub } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import { notFound } from "next/navigation";
 
 export default async function Page({ params, searchParams }: {
@@ -27,17 +27,7 @@ export default async function Page({ params, searchParams }: {
   const item = data[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-900 dark:to-gray-800 sm:rounded-xl sm:my-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Navigation */}
-        <div className="mb-8">
-          <Link
-            href={username ? "/" + username + "#projects" : "/#projects"}
-            className="inline-flex items-center gap-3 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-200 group">
-            <FaArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span className="font-medium">Back to Projects</span>
-          </Link>
-        </div>
+    <ProjectLayout username={username} className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 dark:from-gray-900 dark:to-gray-800 sm:rounded-xl sm:my-10" containerClass="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {/* Main Content */}
         <div className="grid lg:grid-cols-3 gap-8">
@@ -136,8 +126,7 @@ export default async function Page({ params, searchParams }: {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </ProjectLayout>
   );
 }
 

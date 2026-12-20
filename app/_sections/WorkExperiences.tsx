@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import type { WorkExperienceType } from "@/lib/type";
 
 interface WorkExperiencesProps {
@@ -9,7 +6,7 @@ interface WorkExperiencesProps {
 
 export default function WorkExperiences({ data }: WorkExperiencesProps) {
   // Initialize state with the received data
-  const [experiences] = useState<WorkExperienceType[]>(data);
+  const experiences = data;
 
   return (
     <section id="work-experiences">

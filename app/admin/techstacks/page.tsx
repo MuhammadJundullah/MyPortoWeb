@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import { useAdminList } from "@/hooks/useAdminList";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Loading from "@/app/_components/Loading";
@@ -13,70 +13,15 @@ import {
   CardTitle,
   CardFooter,
 } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import { TechStackType } from "@/lib/type";
 
 const ManageTechstacks = () => {
-  const { toast, showToast } = useToast();
-  const [Techstacks, setTechstacks] = useState<TechStackType[]>([]);
-  const [filteredTechstacks, setFilteredTechstacks] = useState<TechStackType[]>(
-    []
-  );
-  const [searchKeyword, setSearchKeyword] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const [isRevalidating, setRevalidating] = useState(false);
-
-  // handle search shortcut
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("/api/techstacks");
-        if (!response.ok) throw new Error("Gagal memuat tools dan teknologi");
-        const data = await response.json();
-        setTechstacks(data.data);
-        setFilteredTechstacks(data.data);
-      } catch {
-        showToast("Gagal memuat data alat dan teknologi.", "error");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const handleSearch = useCallback(
-    (keyword: string) => {
-      const filtered = Techstacks.filter((techstack) =>
-        techstack.name.toLowerCase().includes(keyword.toLowerCase())
-      );
-      setFilteredTechstacks(filtered);
-    },
-    [Techstacks]
-  );
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      handleSearch(searchKeyword);
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [searchKeyword, handleSearch]);
-
+  const {
+    toast, showToast, filtered: filteredTechstacks, setItems: setTechstacks,
+    searchKeyword, setSearchKeyword, searchInputRef, isLoading, setIsLoading,
+    isRevalidating, handleRevalidate,
+  } = useAdminList<TechStackType>("techstacks", "alat dan teknologi", ["name"]);
 
   const handleDelete = async (id: string) => {
     if (!confirm("Yakin ingin menghapus alat dan teknologi ini?")) return;
@@ -97,33 +42,7 @@ const ManageTechstacks = () => {
     }
   };
 
-  const handleRevalidate = async () => {
-    try {
-      setRevalidating(true);
-      const res = await fetch("/api/revalidate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          paths: ["/"],
-          tags: ["techstacks"],
-        }),
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      if (data.success) {
-        showToast("Data alat dan teknologi berhasil diperbarui.", "success");
-      } else {
-        throw new Error();
-      }
-    } catch {
-      showToast("Gagal memperbarui data alat dan teknologi.", "error");
-    } finally {
-      setRevalidating(false);
-    }
-  };
-  
+
   return (
     <div className="mx-auto sm:px-4 max-w-6xl min-h-screen">
       <Header

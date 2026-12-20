@@ -1,34 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import Loading from "@/app/_components/Loading";
-import TextInput from "@/app/admin/_components/TextInput";
+import TechStackFields from "@/app/admin/_components/TechStackFields";
 import PhotoUpload from "../../_components/PhotoUpload";
 import BackButton from "../../_components/BackButton";
-import SubmitButton from "../../_components/SubmitButton";
+import AdminForm from "@/app/admin/_components/AdminForm";
 
 export default function AddTechstack() {
   const { toast, showToast } = useToast();
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const submitRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
-        e.preventDefault();
-        submitRef.current?.click();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
 
   const [techstack, setTechstack] = useState({
     name: "",
@@ -111,19 +97,8 @@ export default function AddTechstack() {
           </div>
         </div>
       ) : (
-        <form className="py-3 pb-20 mb-20" onSubmit={handleSubmit}>
-          <div className="flex flex-col gap-8">
-            <TextInput
-              id="name"
-              label="Nama tool atau teknologi"
-              type="text"
-              name="name"
-              value={techstack.name}
-              onChange={handleChange}
-              placeholder="Python, Django, JavaScript, Node.js, etc."
-              required
-            />
-
+        <AdminForm label="Tambah tool" onSubmit={handleSubmit} className="py-3 pb-20 mb-20">
+          <TechStackFields name={techstack.name} onChange={handleChange}>
             <PhotoUpload
               id="project-image"
               label="Logo tool atau teknologi"
@@ -133,10 +108,8 @@ export default function AddTechstack() {
               hint="*Hanya format .png atau .jpeg, tanpa background, max. 2 MB."
               required
             />
-          </div>
-
-          <SubmitButton label="Tambah tool" onClick={handleSubmit} />
-        </form>
+          </TechStackFields>
+        </AdminForm>
       )}
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>

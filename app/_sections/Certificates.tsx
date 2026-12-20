@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import * as React from "react";
 import Image from "next/image";
 type CertificatesType = { id: number; name: string; desc: string; date: string; site: string; photo: string | null };
 import CustomAnimatedContent from "@/app/_components/AnimatedContent/CustomAnimateContent";
@@ -13,24 +12,10 @@ interface CertificatesProps {
 
 export default function CertificatesComponent({ data }: CertificatesProps) {
   const certificates = data;
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [selectedAlt, setSelectedAlt] = useState<string | null>(null);
-  const [selectedSite, setSelectedSite] = useState<string | null>(null);
+  const [selected, setSelected] = useState<CertificatesType | null>(null);
 
   const DEFAULT_CERTIFICATE_WIDTH = 900;
   const DEFAULT_CERTIFICATE_HEIGHT = 700;
-
-  const openModal = (src: string, alt: string, site: string) => {
-    setSelectedImage(src);
-    setSelectedAlt(alt);
-    setSelectedSite(site);
-  };
-
-  const closeModal = () => {
-    setSelectedImage(null);
-    setSelectedAlt(null);
-    setSelectedSite(null);
-  };
 
   return (
     <section id="certificates">
@@ -54,10 +39,10 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
 
                 return (
                   <div
-                    key={i}
+                    key={certificate.id}
                     className="w-full cursor-pointer overflow-hidden rounded-[1.5rem] border border-[#edf0ee] bg-white transition-shadow duration-300 hover:shadow-lg"
                     onClick={() =>
-                      openModal(imageUrl, certificate.name, certificate.site)
+                      setSelected(certificate)
                     }>
                     <CustomAnimatedContent
                       distance={finalDistance}
@@ -71,6 +56,7 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
                           src={imageUrl}
                           alt={certificate.name}
                           width={345}
+                          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 350px"
                           height={140}
                           className="w-full cursor-pointer"
                           style={{ objectFit: "cover" }}
@@ -93,12 +79,12 @@ export default function CertificatesComponent({ data }: CertificatesProps) {
         </div>
       </div>
 
-      {selectedImage && selectedAlt && (
+      {selected?.photo && selected.name && (
         <ImageModal
-          src={selectedImage}
-          alt={selectedAlt}
-          site={selectedSite}
-          onClose={closeModal}
+          src={selected.photo}
+          alt={selected.name}
+          site={selected.site}
+          onClose={() => setSelected(null)}
           originalWidth={DEFAULT_CERTIFICATE_WIDTH}
           originalHeight={DEFAULT_CERTIFICATE_HEIGHT}
         />

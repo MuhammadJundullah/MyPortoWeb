@@ -1,8 +1,7 @@
 import React from "react";
-import Link from "next/link";
+import ProjectLayout from "../../_components/ProjectLayout";
 import { fetchDataFromAPI } from "@/lib/actions";
 import Image from "next/image";
-import { FaArrowLeft } from "react-icons/fa";
 import { notFound } from "next/navigation";
 import Footer from "@/app/_sections/Footer";
 import { getPortfolioLastUpdated } from "@/lib/portfolio-last-updated";
@@ -21,17 +20,7 @@ export default async function Page({ params, searchParams }: {
 
   return (
     <>
-    <div className="min-h-screen  sm:my-10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 sm:rounded-xl">
-        {/* Navigation */}
-        <div className="mb-8">
-          <Link
-            href={username ? "/" + username + "#projects" : "/#projects"}
-            className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 dark:hover:text-gray transition-colors duration-200 group">
-            <FaArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span className="font-medium">Back to Projects</span>
-          </Link>
-        </div>
+    <ProjectLayout username={username} className="min-h-screen  sm:my-10" containerClass="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 sm:rounded-xl">
 
         {/* Main Content */}
         <div className="grid lg:grid-cols-3 gap-8">
@@ -52,6 +41,7 @@ export default async function Page({ params, searchParams }: {
                     src={item.photo}
                     alt={item.judul || "Project screenshot"}
                     fill
+                    sizes="(max-width: 1023px) 95vw, 740px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     priority
                   />
@@ -97,8 +87,7 @@ export default async function Page({ params, searchParams }: {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </ProjectLayout>
     <div className="sm:w-full sm:mx-0 mx-5">
       <Footer
         name={profile?.name || "Sayid"}

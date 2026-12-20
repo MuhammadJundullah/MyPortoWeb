@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import { useAdminList } from "@/hooks/useAdminList";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Loading from "@/app/_components/Loading";
@@ -15,87 +15,15 @@ import {
   CardTitle,
   CardFooter,
 } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import { CertificatesType } from "@/lib/type";
 
 const ManageCertificates = () => {
-  const { toast, showToast } = useToast();
-  const [Certificates, setCertificates] = useState<CertificatesType[]>([]);
-  const [filteredCertificates, setFilteredCertificates] = useState<
-    CertificatesType[]
-  >([]);
-  const [searchKeyword, setSearchKeyword] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [isRevalidating, setRevalidating] = useState(false);
-
-  // handle search shortcut
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("/api/certificates");
-        if (!response.ok) throw new Error("Gagal memuat data sertifikat");
-        const data = await response.json();
-        setCertificates(data.data);
-        setFilteredCertificates(data.data);
-      } catch {
-        showToast("Gagal memuat data sertifikat.", "error");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const handleSearch = useCallback(
-    (keyword: string) => {
-      const filtered = Certificates.filter((certificate) =>
-        certificate.name.toLowerCase().includes(keyword.toLowerCase())
-      );
-      setFilteredCertificates(filtered);
-    },
-    [Certificates]
-  );
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      handleSearch(searchKeyword);
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [searchKeyword, handleSearch]);
-
-  const handleRefresh = async () => {
-    setIsRefreshing(true);
-    setIsLoading(true);
-    try {
-      const response = await fetch("/api/certificates");
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      setCertificates(data.data);
-      setFilteredCertificates(data.data);
-    } catch {
-      showToast("Gagal memuat ulang data sertifikat.", "error");
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  };
+  const {
+    toast, showToast, filtered: filteredCertificates, setItems: setCertificates,
+    searchKeyword, setSearchKeyword, searchInputRef, isLoading, setIsLoading,
+    isRevalidating, handleRevalidate, isRefreshing, handleRefresh,
+  } = useAdminList<CertificatesType>("certificates", "sertifikat", ["name"]);
 
   const handleDelete = async (id: string) => {
     if (!confirm("Yakin ingin menghapus sertifikat ini?")) return;
@@ -151,32 +79,6 @@ const ManageCertificates = () => {
     }
   };
 
-  const handleRevalidate = async () => {
-    try {
-      setRevalidating(true);
-      const res = await fetch("/api/revalidate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          paths: ["/"],
-          tags: ["certificates"],
-        }),
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      if (data.success) {
-        showToast("Data sertifikat berhasil diperbarui.", "success");
-      } else {
-        throw new Error();
-      }
-    } catch {
-      showToast("Gagal memperbarui data sertifikat.", "error");
-    } finally {
-      setRevalidating(false);
-    }
-  };
 
   return (
     <div className="mx-auto sm:px-4 max-w-6xl min-h-screen">

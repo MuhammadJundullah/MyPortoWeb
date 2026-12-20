@@ -2,12 +2,11 @@
 
 import { useEffect, useState, use } from "react";
 import Loading from "@/app/_components/Loading";
-import { useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
-import SubmitButton from "@/app/admin/_components/SubmitButton";
+import AdminForm from "@/app/admin/_components/AdminForm";
 import { TechStackType } from "@/lib/type";
-import TextInput from "@/app/admin/_components/TextInput";
+import TechStackFields from "@/app/admin/_components/TechStackFields";
 import UpdatePhotoInput from "@/app/admin/_components/UpdatePhotoInput";
 import BackButton from "@/app/admin/_components/BackButton";
 
@@ -20,20 +19,7 @@ export default function EditTechStack({
   const [techstack, setTechStack] = useState<TechStackType | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { id } = use(params);
-  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Shortcut: Cmd+S (Mac) atau Ctrl+S (Windows)
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        buttonRef.current?.click();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
 
   useEffect(() => {
     const fetchTechStack = async () => {
@@ -133,21 +119,10 @@ export default function EditTechStack({
   return (
     <div className="always-light-page mx-auto w-full max-w-6xl px-4 py-6 text-[#1f2a2a] sm:px-6">
       <BackButton href="/admin/techstacks" />
-      <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+      <AdminForm label="Simpan Perubahan" onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
         <h1 className="mb-6 text-2xl font-semibold text-[#1f2a2a]">Edit Tool</h1>
-        <div className="flex flex-col gap-6 text-[#1f2a2a]">
-          <TextInput
-            id="techstack-name"
-            label="Nama tool atau teknologi"
-            type="text"
-            name="name"
-            value={techstack.name}
-            onChange={handleChange}
-            placeholder="Contoh: Python, Django, JavaScript, Node.js"
-            required
-          />
-
-          <UpdatePhotoInput
+        <TechStackFields name={techstack.name} onChange={handleChange} editing>
+            <UpdatePhotoInput
             id="techstack-photo"
             label="Ubah Foto"
             name="image"
@@ -155,9 +130,8 @@ export default function EditTechStack({
             onChange={handleFileChange}
             alt={techstack.name}
           />
-        </div>
-        <SubmitButton ref={buttonRef} label="Simpan Perubahan" onClick={() => {}} />
-      </form>
+          </TechStackFields>
+        </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );

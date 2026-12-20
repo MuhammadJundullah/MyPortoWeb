@@ -2,15 +2,12 @@
 
 import { useEffect, useState, use } from "react";
 import Loading from "@/app/_components/Loading";
-import { useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import BackButton from "@/app/admin/_components/BackButton";
-import TextInput from "@/app/admin/_components/TextInput";
-import SelectInput from "@/app/admin/_components/SelectInput";
-import TextAreaInput from "@/app/admin/_components/TextAreaInput";
 import { ProjectsType } from "@/lib/type";
-import SubmitButton from "@/app/admin/_components/SubmitButton";
+import ProjectFields from "@/app/admin/_components/ProjectFields";
+import AdminForm from "@/app/admin/_components/AdminForm";
 import UpdatePhotoInput from "@/app/admin/_components/UpdatePhotoInput";
 
 export default function EditProject({
@@ -22,20 +19,7 @@ export default function EditProject({
   const [project, setProject] = useState<ProjectsType | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { id } = use(params);
-  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Shortcut: Cmd+S (Mac) atau Ctrl+S (Windows)
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault();
-        buttonRef.current?.click();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
 
   useEffect(() => {
     const fetchProject = async () => {
@@ -138,10 +122,6 @@ export default function EditProject({
     }
   };
 
-  const statusOptions = [
-    { value: "published", label: "Published" },
-    { value: "archived", label: "Archived" },
-  ];
 
   return (
     <div className="always-light-page mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 text-[#1f2a2a] sm:px-6">
@@ -149,60 +129,18 @@ export default function EditProject({
         <BackButton href="/admin/projects" />
       </div>
 
-      <form className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
-        <div className="flex flex-col gap-8 text-[#1f2a2a]">
-          <TextInput
-            id="judul"
-            label="Nama Proyek"
-            type="text"
-            name="judul"
-            value={project.judul}
-            onChange={handleChange}
-            placeholder="Nama Proyek"
-            required
-          />
-
-          <UpdatePhotoInput
+      <AdminForm label="Simpan Perubahan" onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
+            <UpdatePhotoInput
             id="photo"
             label="Ubah Foto"
-            name="imaphotoge"
+            name="photo"
             image={project.photo || null}
             onChange={handleFileChange}
             alt="Project Photo"
           />
-
-          <SelectInput
-            id="status"
-            label="Status"
-            name="status"
-            value={project.status}
-            onChange={handleChange}
-            options={statusOptions}
-            placeholder="Pilih status"
-            required
-          />
-
-          <TextAreaInput
-            id="desc"
-            label="Description (bisa pakai tag HTML)"
-            name="desc"
-            value={project.desc}
-            onChange={handleTextareaChange}
-            placeholder="Project Description."
-            required
-          />
-          <TextInput
-            id="tech"
-            label="Tools yang digunakan (pisahkan dengan koma)"
-            type="text"
-            name="tech"
-            value={project.tech || ""}
-            onChange={handleChange}
-            placeholder="React, TypeScript, PostgreSQL"
-          />
-        </div>
-        <SubmitButton label="Simpan Perubahan" onClick={handleSubmit} />
-      </form>
+          </ProjectFields>
+        </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );

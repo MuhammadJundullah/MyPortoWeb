@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import { useAdminList } from "@/hooks/useAdminList";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -9,91 +9,16 @@ import StatusDropdown from "../_components/StatusDropdown";
 import { SquarePen, Delete } from "lucide-react";
 import Header from "@/app/admin/_components/Header";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
 import { ProjectsType } from "@/lib/type";
 
 const ManageProjects = () => {
-  const { toast, showToast } = useToast();
-  const [projects, setProjects] = useState<ProjectsType[]>([]);
-  const [filteredProjects, setFilteredProjects] = useState<ProjectsType[]>([]);
-  const [searchKeyword, setSearchKeyword] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [isRevalidating, setRevalidating] = useState(false);
+  const {
+    toast, showToast, filtered: filteredProjects, setItems: setProjects,
+    searchKeyword, setSearchKeyword, searchInputRef, isLoading, setIsLoading,
+    isRevalidating, handleRevalidate, isRefreshing, handleRefresh,
+  } = useAdminList<ProjectsType>("projects", "proyek", ["judul"]);
 
-  // handle search shortcut
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // handle fetch data projects with client side rendering
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("/api/projects");
-        if (!response.ok) throw new Error("Gagal memuat data proyek");
-        const data = await response.json();
-        setProjects(data.data);
-        setFilteredProjects(data.data);
-      } catch {
-        showToast("Gagal memuat data proyek.", "error");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  // logic search
-  const handleSearch = useCallback(
-    (keyword: string) => {
-      const filtered = projects.filter((project) =>
-        project.judul.toLowerCase().includes(keyword.toLowerCase())
-      );
-      setFilteredProjects(filtered);
-    },
-    [projects]
-  );
-
-  // time to reload data after typing in search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      handleSearch(searchKeyword);
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, [searchKeyword, handleSearch]);
-
-  // for refresh data without reload page
-  const handleRefresh = async () => {
-    setIsRefreshing(true);
-    setIsLoading(true);
-    try {
-      const response = await fetch("/api/projects");
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      setProjects(data.data);
-      setFilteredProjects(data.data);
-    } catch {
-      showToast("Gagal memuat ulang data proyek.", "error");
-    } finally {
-      setIsLoading(false);
-      setIsRefreshing(false);
-    }
-  };
-
-  // handle delete project
   const handleDelete = async (id: string) => {
     if (!confirm("Yakin ingin menghapus proyek ini?")) return;
 
@@ -144,32 +69,6 @@ const ManageProjects = () => {
     }
   };
 
-  const handleRevalidate = async () => {
-    try {
-      setRevalidating(true);
-      const res = await fetch("/api/revalidate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          paths: ["/"],
-          tags: ["projects"],
-        }),
-      });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      if (data.success) {
-        showToast("Data proyek berhasil diperbarui.", "success");
-      } else {
-        throw new Error();
-      }
-    } catch {
-      showToast("Gagal memperbarui data proyek.", "error");
-    } finally {
-      setRevalidating(false);
-    }
-  };
 
   return (
     <div className="mx-auto sm:px-4 max-w-6xl min-h-screen">
@@ -215,7 +114,7 @@ const ManageProjects = () => {
               <CardContent className="flex-grow">
                 <div className="space-y-4">
                   {typeof project.photo === "string" && project.photo && (
-                    <Image src={project.photo} alt={project.judul} width={640} height={256} unoptimized className="h-40 w-full rounded-md object-cover" />
+                    <Image src={project.photo} alt={project.judul} width={640} height={256} sizes="(max-width: 640px) 95vw, (max-width: 1279px) 45vw, 360px" className="h-40 w-full rounded-md object-cover" />
                   )}
                   {project.desc && <p className="line-clamp-3 text-sm">{project.desc.replace(/<[^>]*>/g, " ")}</p>}
                   <div className="flex items-center justify-start gap-3 pb-5">

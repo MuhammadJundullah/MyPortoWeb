@@ -1,5 +1,3 @@
-"use client";
-import { useState } from "react";
 import Image from "next/image";
 import type { EducationsType } from "@/lib/type";
 
@@ -8,7 +6,7 @@ interface EducationsProps {
 }
 
 export default function Educations({ data }: EducationsProps) {
-  const [educations] = useState<EducationsType[]>(data);
+  const educations = data;
 
   return (
     <section id="Educations">
@@ -31,7 +29,6 @@ export default function Educations({ data }: EducationsProps) {
                     alt={`${education.school} logo`}
                     width={128}
                     height={128}
-                    unoptimized
                     className="size-20 shrink-0 rounded-full border border-gray-200 bg-white object-contain p-1 sm:size-32"
                   />
                   <div className="min-w-0 pb-1">

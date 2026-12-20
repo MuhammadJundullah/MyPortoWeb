@@ -203,7 +203,7 @@ export default function ProfileSettings() {
             alt="Foto profil"
             width={96}
             height={96}
-            unoptimized
+            unoptimized={preview.startsWith("blob:")}
             className="h-24 w-24 rounded-full object-cover"
           />
         )}

@@ -1,6 +1,3 @@
-"use client";
-
-import * as React from "react";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -30,11 +27,12 @@ export default function Projects({ data, username }: Props) {
           ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, i) => {
+              const technologies = (project.tech || "").split(",").filter(Boolean);
               const animationDelay = i * 0.01;
               const finalDirection = "vertical";
               const finalDistance = 80;
               return (
-                <div key={i}>
+                <div key={project.id}>
                   <Link
                     href={`/project/${project.id}${username ? `?username=${encodeURIComponent(username)}` : ""}`}
                     className="group block">
@@ -56,6 +54,7 @@ export default function Projects({ data, username }: Props) {
                                 alt={project.judul}
                                 height={200}
                                 width={320}
+                                sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 350px"
                                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                               />
                             ) : (
@@ -74,7 +73,7 @@ export default function Projects({ data, username }: Props) {
 
                             {/* Tech Stack */}
                             <div className="flex flex-wrap gap-1 mb-4">
-                              {(project.tech || "").split(",").filter(Boolean)
+                              {technologies
                                 .slice(0, 3)
                                 .map((tech, index) => (
                                   <span
@@ -83,9 +82,9 @@ export default function Projects({ data, username }: Props) {
                                     {tech.trim()}
                                   </span>
                                 ))}
-                              {(project.tech || "").split(",").filter(Boolean).length > 3 && (
+                              {technologies.length > 3 && (
                                 <span className="rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-medium text-[#697674]">
-                                  +{(project.tech || "").split(",").filter(Boolean).length - 3}
+                                  +{technologies.length - 3}
                                 </span>
                               )}
                             </div>

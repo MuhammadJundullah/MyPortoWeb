@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import { useAdminList } from "@/hooks/useAdminList";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Loading from "@/app/_components/Loading";
@@ -13,7 +13,6 @@ import {
   CardTitle,
   CardFooter,
 } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import Header from "../_components/Header";
 import { Toast } from "@/app/login/_components/Toast";
 
@@ -28,77 +27,12 @@ interface WorkExperience {
 }
 
 const ManageWorkExperiences = () => {
-  const { toast, showToast } = useToast();
-  const [experiences, setExperiences] = useState<WorkExperience[]>([]);
-  const [filteredExperiences, setFilteredExperiences] = useState<
-    WorkExperience[]
-  >([]);
-  const [searchKeyword, setSearchKeyword] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const [isRevalidating, setRevalidating] = useState(false);
+  const {
+    toast, showToast, filtered: filteredExperiences, setItems: setExperiences,
+    searchKeyword, setSearchKeyword, searchInputRef, isLoading, setIsLoading,
+    isRevalidating, handleRevalidate, error,
+  } = useAdminList<WorkExperience>("work-experiences", "pengalaman kerja", ["company_name","position"]);
 
-  // Handle search shortcut
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
-        searchInputRef.current?.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Fetch work experiences
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch("/api/work-experiences");
-        if (!response.ok) throw new Error("Gagal memuat data work experiences");
-        const result = await response.json();
-
-        if (result.success) {
-          setExperiences(result.data);
-          setFilteredExperiences(result.data);
-        }
-      } catch {
-        setError("Gagal memuat data pengalaman kerja.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  // Search logic
-  const handleSearch = useCallback(
-    (keyword: string) => {
-      const filtered = experiences.filter(
-        (exp) =>
-          exp.company_name.toLowerCase().includes(keyword.toLowerCase()) ||
-          exp.position.toLowerCase().includes(keyword.toLowerCase())
-      );
-      setFilteredExperiences(filtered);
-    },
-    [experiences]
-  );
-
-  // Debounce search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      handleSearch(searchKeyword);
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [searchKeyword, handleSearch]);
-
-  // Refresh data
-
-  // Delete work experience
   const handleDelete = async (experienceId: number) => {
     if (
       !confirm(
@@ -146,31 +80,6 @@ const ManageWorkExperiences = () => {
     );
   }
 
-  const handleRevalidate = async () => {
-    try {
-      setRevalidating(true);
-      const res = await fetch("/api/revalidate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          paths: ["/"],
-          tags: ["work-experiences"],
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast("Data pengalaman kerja berhasil diperbarui.", "success");
-      } else {
-        throw new Error();
-      }
-    } catch {
-      showToast("Gagal memperbarui data pengalaman kerja.", "error");
-    } finally {
-      setRevalidating(false);
-    }
-  };
 
   return (
     <div className="mx-auto sm:px-4 max-w-6xl h-screen">

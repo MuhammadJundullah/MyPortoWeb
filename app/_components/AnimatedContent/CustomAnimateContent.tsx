@@ -2,6 +2,31 @@
 
 import React, { useRef, useEffect, useState } from "react";
 
+const observers = new Map<number, IntersectionObserver>();
+const callbacks = new WeakMap<Element, () => void>();
+
+function observe(element: Element, threshold: number, reveal: () => void) {
+  let observer = observers.get(threshold);
+  if (!observer) {
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) callbacks.get(entry.target)?.();
+      }
+    }, { threshold });
+    observers.set(threshold, observer);
+  }
+  function stop() {
+    observer?.unobserve(element);
+    callbacks.delete(element);
+  }
+  callbacks.set(element, () => {
+    stop();
+    reveal();
+  });
+  observer.observe(element);
+  return stop;
+}
+
 interface CustomAnimatedContentProps {
   children: React.ReactNode;
   distance?: number;
@@ -25,34 +50,11 @@ const CustomAnimatedContent: React.FC<CustomAnimatedContentProps> = ({
   const [isVisible, setVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: threshold,
-      }
-    );
-
-    const currentRef = domRef.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
+    if (domRef.current) return observe(domRef.current, threshold, () => setVisible(true));
   }, [threshold]);
 
   const animationStyles: React.CSSProperties = {
-    transition: `all 0.4s ease-out ${delay}s`,
+    transition: `opacity 0.4s ease-out ${delay}s, transform 0.4s ease-out ${delay}s`,
     opacity: isVisible && animateOpacity ? 1 : initialOpacity,
     transform: "none",
   };

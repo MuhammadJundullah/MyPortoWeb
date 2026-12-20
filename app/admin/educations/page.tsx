@@ -155,7 +155,6 @@ export default function ManageEducations() {
               alt="Logo institusi"
               width={64}
               height={64}
-              unoptimized
               className="h-16 w-16 rounded-full object-contain"
             />
             <div className="min-w-0 flex-1">
