@@ -6,19 +6,19 @@ import { PiGithubLogoLight } from "react-icons/pi";
 import { useEffect, useState } from "react";
 
 const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: string | null; github?: string | null }) => {
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    let previousY = window.scrollY;
     const handleScroll = () => {
-      const scrollThreshold = 50;
-      if (window.scrollY > scrollThreshold) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      const currentY = Math.max(0, window.scrollY);
+      if (currentY > 80 && Math.abs(currentY - previousY) < 10) return;
+
+      setHidden(currentY > 80 && currentY > previousY);
+      previousY = currentY;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -26,22 +26,22 @@ const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: str
   }, []);
 
   return (
-    <div
+    <nav
+      aria-label="Navigasi portofolio"
       className={`
-        flex flex-row justify-between fixed top-4 left-1/2 -translate-x-1/2 text-lg font-bold w-[calc(100%-2rem)] max-w-6xl z-50 text-white rounded-full px-5 sm:px-8 items-center sm:py-4 py-3 transition-all duration-300
-        ${
-          scrolled
-            ? "bg-[#0F3D3E]/95 shadow-lg shadow-[#0F3D3E]/10 backdrop-blur-xl"
-            : "bg-[#0F3D3E] shadow-lg shadow-[#0F3D3E]/10"
-        }
+        fixed top-4 left-1/2 z-50 flex w-[calc(100%_-_2rem)] max-w-6xl -translate-x-1/2 items-center justify-between gap-3
+        rounded-full border border-white/15 bg-[#0F3D3E]/90 py-2 pr-2 pl-5 text-white shadow-lg shadow-[#0F3D3E]/15 backdrop-blur-xl sm:pl-7 sm:pr-4
+        transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none
+        has-[:focus-visible]:translate-y-0 has-[:focus-visible]:opacity-100 has-[:focus-visible]:pointer-events-auto
+        ${hidden ? "pointer-events-none -translate-y-[calc(100%+2rem)] opacity-0" : "translate-y-0 opacity-100"}
       `}>
-      <a href="#hello">
-        {" "}
-        <p className="sm:tracking-[.30em]">{name}&apos;s Portfolio</p>
+      <a href="#hello" className="truncate text-sm font-semibold tracking-wide sm:text-lg">
+        {name}&apos;s Portfolio
       </a>
-      <div className="flex flex-row sm:space-x-10 space-x-4">
+      <div className="flex shrink-0 gap-1 text-xl [&>a]:grid [&>a]:size-10 [&>a]:place-items-center [&>a]:rounded-full [&>a:hover]:bg-white/15">
         {linkedin && <Link
           href={linkedin}
+          aria-label="LinkedIn"
           target="_blank"
           rel="noopener noreferrer"
           className="transition-colors">
@@ -49,13 +49,14 @@ const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: str
         </Link>}
         {github && <Link
           href={github}
+          aria-label="GitHub"
           target="_blank"
           rel="noopener noreferrer"
           className="text-white transition-colors">
           <PiGithubLogoLight />
         </Link>}
       </div>
-    </div>
+    </nav>
   );
 };
 
