@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 type ProjectsType = { id: string; judul: string; tech: string | null; photo: string | null };
@@ -8,21 +9,37 @@ import CustomAnimatedContent from "@/app/_components/AnimatedContent/CustomAnima
 interface Props {
   data: ProjectsType[];
   username?: string;
+  ownerName?: string;
 }
 
-export default function Projects({ data, username }: Props) {
-  const projects = data;
+export default function Projects({ data: projects, username, ownerName }: Props) {
+  const featured = username && !ownerName;
 
   return (
     <section id="projects">
       <div className="mx-5 flex max-w-6xl flex-col py-8 text-[#1f2a2a] sm:mx-auto sm:py-12">
-        <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Pilihan</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">My Projects Experience</h2>
+        {ownerName ? (
+          <Link href={`/${username}#projects`} className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#0F3D3E] hover:underline">
+            <ArrowLeft size={16} /> {ownerName} · Portfolio
+          </Link>
+        ) : (
+          <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Pilihan</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          {featured ? (
+            <>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured Projects</h2>
+              <Link href={`/${username}/projects`} className="group inline-flex items-center gap-3 rounded-full bg-[#0F3D3E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#185556]">
+                Other Projects <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+            </>
+          ) : <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">All Projects</h1>}
+        </div>
 
         <div className="my-8 rounded-[2rem] bg-white p-5 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:my-10 sm:p-8">
           {projects.length === 0 ? (
             <p className="py-10 text-center text-base text-gray-500 dark:text-gray-300">
-              No project experiences to display yet.
+              {featured ? "Belum ada proyek pilihan." : "Belum ada proyek yang diterbitkan."}
             </p>
           ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

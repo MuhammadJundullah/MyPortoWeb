@@ -1,5 +1,6 @@
 import { readPagination } from "@/lib/pagination";
 import { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
@@ -14,9 +15,10 @@ const projectSchema = z.object({
   status: z.enum(["published", "archived"]),
 });
 
-const patchProjectSchema = z.object({
-  status: z.enum(["draft", "published", "archived"]),
-});
+const patchProjectSchema = z.union([
+  z.object({ status: z.enum(["draft", "published", "archived"]) }).strict(),
+  z.object({ featured: z.boolean() }).strict(),
+]);
 
 // checking validate UUID v4
 function isValidUUID(uuid: string): boolean {
@@ -61,6 +63,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    revalidateTag("projects");
     return apiResponse(true, null, "Project created successfully.", 201);
   } catch (error) {
     return handleError(error, "Error creating project");
@@ -175,6 +178,7 @@ export async function PUT(req: NextRequest) {
       },
     });
 
+    revalidateTag("projects");
     return apiResponse(true, updatedProject, "Data berhasil diperbarui", 200);
   } catch (error: unknown) {
     return handleError(error, "Failed update project");
@@ -196,9 +200,7 @@ export async function PATCH(req: NextRequest) {
       return handleError(null, "Invalid UUID format", 400);
     }
 
-    const { status } = await req.json();
-
-    const parsed = patchProjectSchema.safeParse({ status });
+    const parsed = patchProjectSchema.safeParse(await req.json());
 
     if (!parsed.success) {
       return handleError(parsed.error.flatten().fieldErrors, "Invalid input", 400);
@@ -206,18 +208,12 @@ export async function PATCH(req: NextRequest) {
 
     const updatedProject = await prisma.projects.updateMany({
       where: { id, ownerId },
-      data: {
-        status: parsed.data.status,
-      },
+      data: parsed.data,
     });
     if (!updatedProject.count) return handleError(null, "Project not found", 404);
 
-    return apiResponse(
-      true,
-      { id, status: parsed.data.status },
-      "Status updated successfully.",
-      200
-    );
+    revalidateTag("projects");
+    return apiResponse(true, { id, ...parsed.data }, "Proyek diperbarui.", 200);
   } catch (error) {
     return handleError(error, "Gagal memperbarui status");
   }
@@ -268,6 +264,7 @@ export async function DELETE(req: NextRequest) {
     });
     await prisma.users.update({ where: { id: ownerId }, data: { updatedAt: new Date() } });
 
+    revalidateTag("projects");
     return apiResponse(true, null, "Project deleted successfully.", 200);
   } catch (error) {
     return handleError(error, "Failed delete project");

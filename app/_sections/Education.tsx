@@ -13,7 +13,7 @@ export default function Educations({ data }: EducationsProps) {
       <div className="mx-5 flex max-w-6xl flex-col sm:mx-auto sm:py-12">
         <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Pendidikan</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
         <h2 className="mb-8 text-3xl font-bold tracking-tight text-[#1f2a2a] sm:text-4xl">Education</h2>
-        <div className="mx-auto my-4 w-full max-w-4xl rounded-[2rem] bg-white p-6 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:p-10">
+        <div className="my-4 w-full rounded-[2rem] bg-white p-5 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:p-8">
           {educations.length === 0 ? (
             <p className="text-gray-500 dark:text-gray-300 text-center">No education history to display yet.</p>
           ) : (

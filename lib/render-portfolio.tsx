@@ -2,6 +2,7 @@ import Hello from "@/app/_sections/Hello";
 import About from "@/app/_sections/About";
 import WorkExperiences from "@/app/_sections/WorkExperiences";
 import Projects from "@/app/_sections/Projects";
+import { getPublicProjects } from "@/lib/public-projects";
 import Certificates from "@/app/_sections/Certificates";
 import Education from "@/app/_sections/Education";
 import TechStack from "@/app/_sections/TechStack";
@@ -17,13 +18,13 @@ const getCachedPortfolioData = unstable_cache(
       ? prisma.about.findFirst({ where: { ownerId }, orderBy: { id: "asc" } })
       : prisma.about.findUnique({ where: { ownerId }, select: { id: true, about: true, role: true, what_i_do: true } }),
     prisma.experiences.findMany({ where: { ownerId }, orderBy: { id: "desc" }, select: { id: true, company_name: true, position: true, duration: true, type: true, jobdesks: { select: { description: true } } } }),
-    prisma.projects.findMany({ where: { ownerId, status: "published" }, select: { id: true, judul: true, tech: true, photo: true }, orderBy: { judul: "asc" } }),
+    getPublicProjects(ownerId, ownerId === null ? "all" : "featured"),
     prisma.techStack.findMany({ where: { ownerId }, select: { id: true, name: true, image: true }, orderBy: { name: "asc" } }),
     prisma.certificates.findMany({ where: { ownerId, status: "published" }, select: { id: true, name: true, desc: true, date: true, site: true, photo: true }, orderBy: { id: "desc" } }),
     prisma.educations.findMany({ select: { name: true, school: true, major: true, date: true }, where: { ownerId }, orderBy: { id: "desc" } }),
     getPortfolioLastUpdated(ownerId),
   ]),
-  ["portfolio-data-v2"],
+  ["portfolio-data-v3"],
   {
     revalidate: 300,
     tags: ["about", "projects", "certificates", "techstacks", "work-experiences"],

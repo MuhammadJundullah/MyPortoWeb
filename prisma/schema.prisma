@@ -8,6 +8,7 @@ datasource db {
 }
 
 model Projects {
+  featured  Boolean   @default(false)
   id        String    @id @default(uuid())
   judul     String
   category  String

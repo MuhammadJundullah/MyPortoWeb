@@ -1,0 +1,9 @@
+.graphify-tools/
+.codex/
+.env*
+.npmrc
+.next/
+node_modules/
+graphify-out/
+public/
+package-lock.json
