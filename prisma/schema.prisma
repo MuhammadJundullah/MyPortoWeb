@@ -94,6 +94,7 @@ model Users {
   github       String?
   upwork       String?
   projects     Projects[]
+  posts        BlogPost[]
   certificates Certificates[]
   educations   Educations[]
   experiences  Experiences[]
@@ -101,6 +102,22 @@ model Users {
   about        About?
   createdAt    DateTime?     @default(now()) @map("created_at")
   updatedAt    DateTime?     @default(now()) @updatedAt @map("updated_at")
+}
+
+model BlogPost {
+  id          String    @id @default(uuid())
+  ownerId     Int       @map("owner_id")
+  owner       Users     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title       String
+  category    String?
+  summary     String?
+  content     String
+  photo       String?
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@index([ownerId, publishedAt(sort: Desc)])
 }
 
 model TechStack {

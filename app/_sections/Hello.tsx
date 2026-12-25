@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import HeaderScroll from "@/app/_components/HeaderScrool/HeaderScrool";
 
 interface dataType {
+  username?: string;
   data: { role: string; name: string; photo?: string | null; linkedin?: string | null; github?: string | null };
 }
 
@@ -32,7 +33,7 @@ const Hello = (data: dataType) => {
   return (
     <section id="hello">
       <div className="relative flex min-h-[90vh] items-center justify-center px-5 pb-16 pt-28 sm:px-8 sm:py-24">
-        <HeaderScroll name={data.data.name} linkedin={data.data.linkedin} github={data.data.github} />
+        <HeaderScroll username={data.username} name={data.data.name} linkedin={data.data.linkedin} github={data.data.github} />
         <div className="flex w-full max-w-6xl flex-col items-center gap-8 rounded-[2rem] bg-white p-7 text-center shadow-[0_18px_55px_rgba(27,46,43,0.07)] sm:p-12 md:flex-row md:gap-14 md:text-left">
           {data.data.photo ? (
             <Image

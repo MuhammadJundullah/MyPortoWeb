@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react";
 const items = [
   ["About & profile", "/admin/about"],
   ["Projects", "/admin/projects"],
+  ["Blog", "/admin/blog"],
   ["Tools & Technologies", "/admin/techstacks"],
   ["Experience", "/admin/work-experiences"],
   ["Certificates", "/admin/certificates"],

@@ -5,7 +5,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { PiGithubLogoLight } from "react-icons/pi";
 import { useEffect, useState } from "react";
 
-const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: string | null; github?: string | null }) => {
+const HeaderScroll = ({ name, username, linkedin, github }: { name: string; username?: string; linkedin?: string | null; github?: string | null }) => {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -38,6 +38,7 @@ const HeaderScroll = ({ name, linkedin, github }: { name: string; linkedin?: str
       <a href="#hello" className="truncate text-sm font-semibold tracking-wide sm:text-lg">
         {name}&apos;s Portfolio
       </a>
+      {username && <Link href={`/${username}/blog`} className="ml-auto shrink-0 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold transition hover:bg-white/25">Blog</Link>}
       <div className="flex shrink-0 gap-1 text-xl [&>a]:grid [&>a]:size-10 [&>a]:place-items-center [&>a]:rounded-full [&>a:hover]:bg-white/15">
         {linkedin && <Link
           href={linkedin}
