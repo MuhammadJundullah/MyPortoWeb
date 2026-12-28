@@ -10,9 +10,9 @@ interface props {
 const About = ({ data, email, phone }: props) => {
   return (
     <section id="about">
-      <div className="mx-5 mb-10 flex max-w-6xl flex-col text-[#1f2a2a] sm:mx-auto sm:mb-16">
-        <div className="rounded-[2rem] bg-white p-7 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:p-12">
-          <span className="mb-6 inline-flex rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Tentang</span>
+      <div className="mx-5 flex max-w-6xl flex-col text-[#1f2a2a] sm:mx-auto">
+        <div className="px-7 sm:px-12">
+          <span className="mb-6 flex w-fit rounded-full bg-[#e8edeb] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Tentang</span>
           <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">About Me</h2>
           <div>
             <p className="text-lg leading-8 text-[#52615e] sm:text-2xl sm:leading-10">

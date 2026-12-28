@@ -132,6 +132,12 @@ select {
   color: #1f2a2a !important;
 }
 
+.portfolio-surface {
+  border-radius: clamp(2rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at center, #fff 38%, #fcfdfc 70%, #f7f9f8 100%);
+  box-shadow: 0 18px 60px -32px rgb(27 46 43 / 6%);
+}
+
 .admin-shell form {
   border: 1px solid #e7ece9;
   border-radius: 1.75rem;

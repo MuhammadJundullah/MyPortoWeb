@@ -23,9 +23,9 @@ export default function TechStack({ data }: TechStackProps) {
     logos.slice(Math.round(i * logos.length / rowCount), Math.round((i + 1) * logos.length / rowCount))
   );
   return (
-    <section id="techstack-accordion" className="py-8 sm:py-12">
+    <section id="techstack-accordion">
       <div className="mx-5 flex max-w-6xl flex-col sm:mx-auto">
-        <div className="mb-10">
+        <div>
           <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Toolkit</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
           <h2 className="mb-8 text-3xl font-bold tracking-tight text-[#1f2a2a] sm:text-4xl">Tools &amp; Technologies</h2>
 

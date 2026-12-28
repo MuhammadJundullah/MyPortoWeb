@@ -17,7 +17,7 @@ export default function Projects({ data: projects, username, ownerName }: Props)
 
   return (
     <section id="projects">
-      <div className="mx-5 flex max-w-6xl flex-col py-8 text-[#1f2a2a] sm:mx-auto sm:py-12">
+      <div className={`mx-5 flex max-w-6xl flex-col text-[#1f2a2a] sm:mx-auto ${ownerName ? "py-8 sm:py-12" : ""}`}>
         {ownerName ? (
           <Link href={`/${username}#projects`} className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#0F3D3E] hover:underline">
             <ArrowLeft size={16} /> {ownerName} · Portfolio
@@ -36,7 +36,7 @@ export default function Projects({ data: projects, username, ownerName }: Props)
           ) : <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">All Projects</h1>}
         </div>
 
-        <div className="my-8 rounded-[2rem] bg-white p-5 shadow-[0_18px_55px_rgba(27,46,43,0.06)] sm:my-10 sm:p-8">
+        <div className={`mt-8 p-5 sm:mt-10 sm:p-8 ${ownerName ? "mb-8 sm:mb-10 rounded-[2rem] bg-white shadow-[0_18px_55px_rgba(27,46,43,0.06)]" : "portfolio-surface"}`}>
           {projects.length === 0 ? (
             <p className="py-10 text-center text-base text-gray-500 dark:text-gray-300">
               {featured ? "Belum ada proyek pilihan." : "Belum ada proyek yang diterbitkan."}
