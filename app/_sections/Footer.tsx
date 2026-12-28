@@ -9,7 +9,7 @@ const Footer = ({ name = "Sayid", instagram, twitter, lastUpdated, showLinks = t
   return (
     <section id="Footer">
       <footer>
-        <div className={`mx-5 flex max-w-6xl items-center justify-between rounded-[1.5rem] px-6 pb-5 md:mx-auto sm:space-y-3 ${showLinks ? "" : "pt-5"}`}>
+        <div className={`flex max-w-6xl items-center justify-between ${showLinks ? "flex-wrap gap-5" : "mx-5 rounded-[1.5rem] px-6 py-5 md:mx-auto sm:space-y-3"}`}>
           <div>
             <p className="py-2 text-xs text-[#697674] sm:text-sm">
               Last updated on {formattedLastUpdated}

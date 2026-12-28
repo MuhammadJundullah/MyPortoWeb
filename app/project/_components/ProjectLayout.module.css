@@ -1,0 +1,27 @@
+.description {
+  color: #474743;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.8;
+}
+
+.description :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.5em 0.5em;
+  color: #171717;
+  font-size: 1.3em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.description :is(p, ul, ol, pre, blockquote, table) { margin-bottom: 1em; }
+.description > :first-child { margin-top: 0; }
+.description :is(ul, ol) { padding-left: 1.35em; }
+.description ul { list-style: disc; }
+.description ol { list-style: decimal; }
+.description a { color: #174c43; text-decoration: underline; text-underline-offset: 3px; }
+.description blockquote { padding-left: 1em; border-left: 2px solid #174c43; }
+.description :is(pre, table) { display: block; overflow-x: auto; }
+.description :is(td, th) { padding: .5em; border: 1px solid #e4e4e0; }
+.description pre { padding: 1rem; border-radius: 6px; background: #eeefeb; }
+.description code { font-family: var(--font-mono); font-size: .9em; }
+.dashboard iframe { width: 100%; min-height: 25rem; }

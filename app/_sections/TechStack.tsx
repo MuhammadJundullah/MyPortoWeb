@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading";
 import Image from "next/image";
 import styles from "./TechStack.module.css";
 type TechStackType = { id: number; name: string; image: string };
@@ -24,41 +25,36 @@ export default function TechStack({ data }: TechStackProps) {
   );
   return (
     <section id="techstack-accordion">
-      <div className="mx-5 flex max-w-6xl flex-col sm:mx-auto">
-        <div>
-          <div className="mb-6 flex items-center gap-4"><span className="rounded-full bg-[#e1eae7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D3E]">Toolkit</span><span className="h-px flex-1 bg-[#dfe5e2]" /></div>
-          <h2 className="mb-8 text-3xl font-bold tracking-tight text-[#1f2a2a] sm:text-4xl">Tools &amp; Technologies</h2>
+      <SectionHeading number="05" title="Tools & Technologies" />
 
-          {logos.length ? (
-            <div className={styles.marquee}>
-              {rows.map((row, rowIndex) => (
-                <div key={rowIndex} className={styles.row}>
-                  {[false, true].map((copy) => (
-                    <ul key={String(copy)} aria-hidden={copy} className={styles.track}
-                      style={{ animationDuration: `${Math.max(6, row.length) * 5}s` }}>
-                      {row.map((tool, index) => (
-                        <li key={tool.id} className={`w-28 shrink-0 sm:w-36 ${logoOffsets[index % logoOffsets.length]}`}>
-                          <Image
-                            src={logoSource(tool.image)}
-                            alt={tool.name}
-                            width={144}
-                            height={80}
-                            className="h-16 w-full object-contain mix-blend-multiply grayscale contrast-150 sm:h-20"
-                          />
-                        </li>
-                      ))}
-                    </ul>
+      {logos.length ? (
+        <div className={styles.marquee}>
+          {rows.map((row, rowIndex) => (
+            <div key={rowIndex} className={styles.row}>
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} aria-hidden={copy} className={styles.track}
+                  style={{ animationDuration: `${Math.max(6, row.length) * 5}s` }}>
+                  {row.map((tool, index) => (
+                    <li key={tool.id} className={`w-28 shrink-0 sm:w-36 ${logoOffsets[index % logoOffsets.length]}`}>
+                      <Image
+                        src={logoSource(tool.image)}
+                        alt={tool.name}
+                        width={144}
+                        height={80}
+                        className="h-16 w-full object-contain mix-blend-multiply grayscale contrast-150 sm:h-20"
+                      />
+                    </li>
                   ))}
-                </div>
+                </ul>
               ))}
             </div>
-          ) : (
-            <p className="py-6 text-center text-gray-500">
-              Belum ada tools dan teknologi.
-            </p>
-          )}
+          ))}
         </div>
-      </div>
+      ) : (
+        <p className="py-6 text-center text-gray-500">
+          Belum ada tools dan teknologi.
+        </p>
+      )}
     </section>
   );
 }

@@ -82,9 +82,10 @@ const ManageWorkExperiences = () => {
 
 
   return (
-    <div className="mx-auto sm:px-4 max-w-6xl h-screen">
+    <div className="w-full">
       <Header
-        dynamicText="Work Experiences"
+        dynamicText="Pengalaman"
+        addLabel="Tambah pengalaman"
         searchKeyword={searchKeyword}
         ref={searchInputRef}
         setSearchKeyword={setSearchKeyword}
@@ -112,7 +113,7 @@ const ManageWorkExperiences = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredExperiences.map((exp) => (
             <Card key={exp.experience_id} className="h-full flex flex-col">
               <CardHeader>

@@ -61,9 +61,10 @@ export default function EditCertificate({ params }: { params: Promise<{ id: stri
     setCertificate((current) => current ? { ...current, [event.target.name]: event.target.value } : current);
   };
 
-  return <div className="always-light-page mx-auto w-full max-w-6xl px-4 py-6 text-[#1f2a2a] sm:px-6">
+  return <div className="mx-auto w-full max-w-3xl">
     <BackButton href="/admin/certificates" />
-    <AdminForm label="Simpan Perubahan" onSubmit={handleSubmit} className="mt-4 rounded-2xl border border-gray-200 bg-white p-5 text-[#1f2a2a] shadow-sm sm:p-8">
+    <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Edit sertifikat</h1>
       <CertificateFields certificate={certificate} onChange={change} editing>
             <UpdatePhotoInput id="photo" label="Ubah Foto" name="photo" image={certificate.photo} alt={certificate.name} onChange={(event) => setPhoto(event.target.files?.[0] || null)} />
           </CertificateFields>

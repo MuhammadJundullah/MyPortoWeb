@@ -81,9 +81,10 @@ const ManageCertificates = () => {
 
 
   return (
-    <div className="mx-auto sm:px-4 max-w-6xl min-h-screen">
+    <div className="w-full">
       <Header
-        dynamicText="Certificates"
+        dynamicText="Sertifikat"
+        addLabel="Tambah sertifikat"
         searchKeyword={searchKeyword}
         setSearchKeyword={setSearchKeyword}
         isRevalidating={isRevalidating}
@@ -110,7 +111,7 @@ const ManageCertificates = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredCertificates.map((certificate) => (
             <Card key={certificate.id} className="h-full flex flex-col">
               <CardHeader>

@@ -1,3 +1,4 @@
+import { PortfolioLayout } from "@/app/_sections/PortfolioLayout";
 import { notFound } from "next/navigation";
 import Projects from "@/app/_sections/Projects";
 import { getPublicProjects } from "@/lib/public-projects";
@@ -11,8 +12,10 @@ export default async function AllProjects({ params }: { params: Promise<{ userna
 
   const projects = await getPublicProjects(user.id, "all");
   return (
-    <main className="min-h-screen bg-[#f4f7f6]">
-      <Projects data={projects} username={user.username} ownerName={user.name || user.username} />
-    </main>
+    <PortfolioLayout>
+      <main className="min-h-screen py-12">
+        <Projects data={projects} username={user.username} ownerName={user.name || user.username} />
+      </main>
+    </PortfolioLayout>
   );
 }

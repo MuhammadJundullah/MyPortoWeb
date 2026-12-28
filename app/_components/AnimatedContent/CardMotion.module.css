@@ -1,0 +1,49 @@
+.item {
+  min-width: 0;
+}
+
+.item > :is(a, button) {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.item > :focus-visible {
+  outline: 2px solid #0f3d3e;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    .item[data-visible="false"]:not(:focus-within) {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .item[data-visible="true"]:not(:focus-within) {
+    transition: opacity 480ms ease-out var(--delay, 0ms),
+      transform 480ms cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms);
+  }
+
+  .item img {
+    transition: transform 450ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @media (hover: hover) {
+    .item:hover img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .item:nth-child(even) { --delay: 75ms; }
+}
+
+@media (min-width: 1024px) {
+  .item:has(> a):nth-child(even) { --delay: 75ms; }
+  .item:has(> button):nth-child(3n + 2) { --delay: 75ms; }
+  .item:has(> button):nth-child(3n) { --delay: 150ms; }
+}
+

@@ -2,26 +2,49 @@
 
 import Link from "next/link";
 import { signOut } from "next-auth/react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, LogOut } from "lucide-react";
 
 const items = [
-  ["About & profile", "/admin/about"],
-  ["Projects", "/admin/projects"],
+  ["Profil", "/admin/about"],
+  ["Pendidikan", "/admin/educations"],
+  ["Pengalaman", "/admin/work-experiences"],
+  ["Proyek", "/admin/projects"],
+  ["Teknologi", "/admin/techstacks"],
+  ["Sertifikat", "/admin/certificates"],
   ["Blog", "/admin/blog"],
-  ["Tools & Technologies", "/admin/techstacks"],
-  ["Experience", "/admin/work-experiences"],
-  ["Certificates", "/admin/certificates"],
-  ["Education", "/admin/educations"],
 ];
 
 export default function NavMenu({ username }: { username?: string }) {
-  return <nav className="w-full rounded-[1.75rem] bg-[#0F3D3E] p-5 text-white shadow-[0_16px_42px_rgba(15,61,62,0.14)] sm:p-7">
-    <div className="flex flex-wrap items-center justify-between gap-4">
-      <Link href="/admin/projects" className="text-2xl font-bold tracking-tight sm:text-3xl">MyPorto Dashboard</Link>
-      <div className="flex flex-wrap items-center gap-4 text-sm">
-        {username && <Link href={`/${username}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/40 px-4 py-2 font-semibold text-white transition hover:bg-white/10 hover:text-white">Lihat portofolio</Link>}
-        <button onClick={() => signOut({ callbackUrl: "/login" })} className="rounded-full bg-white px-4 py-2 font-semibold text-[#0F3D3E] transition hover:bg-[#e8edeb] cursor-pointer">Keluar</button>
+  const pathname = usePathname();
+
+  return (
+    <header>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e0] py-5 sm:py-7">
+        <Link href="/admin/projects" className="text-xl font-semibold tracking-[-0.055em] text-[#174c43] sm:text-2xl">
+          MyPorto<span className="ml-4 hidden font-mono text-xs font-normal tracking-normal text-[#626262] sm:inline">/ Dashboard</span>
+        </Link>
+        <div className="flex items-center gap-4 text-sm font-medium sm:gap-8">
+          {username && <Link href={`/${username}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#174c43] hover:underline">
+            <span className="hidden sm:inline">Lihat</span> Portofolio <ArrowUpRight size={16} />
+          </Link>}
+          <button type="button" onClick={() => signOut({ callbackUrl: "/login" })} className="flex items-center gap-2 py-2 text-[#626262] hover:text-black">
+            <LogOut size={15} /> Keluar
+          </button>
+        </div>
       </div>
-    </div>
-    <div className="mt-5 flex flex-wrap gap-2">{items.map(([label, href]) => <Link key={href} href={href} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm text-white/85 transition hover:bg-white/15 hover:text-white">{label}</Link>)}</div>
-  </nav>;
+      <nav aria-label="Menu dashboard" className="flex flex-wrap gap-x-5 border-b border-[#e4e4e0] sm:gap-x-7">
+        {items.map(([label, href], index) => {
+          const active = pathname === href || pathname.startsWith(href + "/");
+          return (
+            <Link key={href} href={href} aria-current={active ? "page" : undefined}
+              className={`flex items-baseline gap-2 border-b-2 py-3 text-sm sm:py-5 ${active ? "border-[#174c43] font-medium text-[#174c43]" : "border-transparent text-[#626262]"}`}>
+              <span aria-hidden className="hidden font-mono text-[11px] lg:inline">0{index + 1}</span>
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
+  );
 }

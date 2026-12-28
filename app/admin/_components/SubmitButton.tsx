@@ -2,13 +2,13 @@ import { Button } from "@/components/ui/button";
 
 export default function SubmitButton({ label }: { label: string }) {
   return (
-    <div className="flex gap-3 items-center">
+    <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-[#e4e4e0] pt-6">
       <Button
         type="submit"
-        className="my-10 mt-5 bg-[#0F3D3E] text-white hover:cursor-pointer hover:bg-[#185253]">
+        className="admin-primary">
         {label}
       </Button>
-      <span className="text-gray-500 dark:text-gray-200">
+      <span className="font-mono text-xs text-[#626262]">
         ⌘ + S / Ctrl + S
       </span>
     </div>

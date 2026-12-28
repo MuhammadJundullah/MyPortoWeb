@@ -121,18 +121,12 @@ const ManageAbout = () => {
   };
 
   return (
-    <div className="mx-auto sm:px-4 max-w-6xl">
+    <div>
+      <h1>Profil</h1>
       <ProfileSettings />
-      <div className="sm:my-10">
-        <h1 className="text-3xl font-bold">Manage About</h1>
-        <p className="text-gray-500 font-medium">
-          Kelola data diri kamu dengan rapi dan profesional.
-        </p>
-      </div>
-
-      <div className="sm:flex gap-3 items-center mb-10">
-        <div className="border-b border-gray-300 lg:w-7xl sm:block md:block lg:block hidden" />
-        <div className="flex items-center gap-4 p-2 bg-white rounded-lg shadow-sm justify-around">
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#e4e4e0] pt-8">
+        <h2 className="text-2xl">Tentang saya</h2>
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
@@ -140,7 +134,7 @@ const ManageAbout = () => {
             <VscRefresh
               className={`w-5 h-5 ${isRefreshing ? "animate-spin" : ""}`}
             />
-            <span>{isRefreshing ? "Refreshing..." : "Refresh"}</span>
+            <span>{isRefreshing ? "Memuat…" : "Muat ulang"}</span>
           </button>
           <button
             onClick={handleRevalidate}
@@ -149,7 +143,7 @@ const ManageAbout = () => {
             <VscRefresh
               className={`w-5 h-5 ${isRevalidating ? "animate-spin" : ""}`}
             />
-            <span>{isRevalidating ? "Revalidating..." : "Revalidate"}</span>
+            <span>{isRevalidating ? "Memperbarui…" : "Perbarui cache"}</span>
           </button>
         </div>
       </div>
@@ -159,10 +153,9 @@ const ManageAbout = () => {
           <Loading />
         </div>
       ) : (
-        <div className="bg-white p-6 rounded-lg shadow-md max-w-6xl mx-auto">
+        <div className="max-w-3xl">
           {aboutData && (
             <div>
-              <h2 className="text-2xl font-bold mb-4">About Me</h2>
               {!isEditing ? (
                 <>
                   <div className="mb-4">

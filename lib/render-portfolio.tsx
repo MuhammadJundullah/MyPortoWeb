@@ -1,3 +1,4 @@
+import { PortfolioLayout } from "@/app/_sections/PortfolioLayout";
 import Hello from "@/app/_sections/Hello";
 import About from "@/app/_sections/About";
 import WorkExperiences from "@/app/_sections/WorkExperiences";
@@ -42,14 +43,16 @@ export async function RenderPortfolio({ ownerId, username }: { ownerId: number |
   const [profile, about, experiences, projects, techstacks, certificates, educations, lastUpdated] =
     await getCachedPortfolioData(ownerId);
 
-  return <div className="flex flex-col gap-[122px] sm:gap-[263px]">
-    <Hello username={username} data={{ role: about?.role || "", name: profile?.name || "Sayid Muhammad Jundullah", photo: profile?.photo || null, linkedin: profile?.linkedin, github: profile?.github }} />
+  const name = profile?.name || username || "Sayid Muhammad Jundullah";
+
+  return <PortfolioLayout>
+    <Hello username={username} data={{ role: about?.role || "", name, photo: profile?.photo || null, linkedin: profile?.linkedin, github: profile?.github }} />
     <About data={{ id: about ? String(about.id) : "", about: about?.about || "", what_i_do: about?.what_i_do || "", role: about?.role || "" }} email={profile ? (profile.email || "") : "sayidmuhammad15@gmail.com"} phone={profile ? (profile.phone || "") : "628385329175"} />
+    <Education data={educations} />
     <WorkExperiences data={experiences.map((experience) => ({ experience_id: String(experience.id), company_name: experience.company_name, position: experience.position, duration: experience.duration, type: experience.type, jobdesks: experience.jobdesks }))} />
     <Projects data={projects} username={username} />
     <TechStack data={techstacks} />
     <Certificates data={certificates} />
-    <Education data={educations} />
-    <div className="sm:w-full sm:mx-0 mx-5"><Footer name={profile?.name || "Sayid"} instagram={profile?.instagram || undefined} twitter={profile?.twitter || undefined} lastUpdated={toDate(lastUpdated)} /></div>
-  </div>;
+    <div className="border-t border-[#e4e4e0] py-6"><Footer name={name} instagram={profile?.instagram || undefined} twitter={profile?.twitter || undefined} lastUpdated={toDate(lastUpdated)} /></div>
+  </PortfolioLayout>;
 }

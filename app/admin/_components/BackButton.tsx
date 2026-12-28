@@ -15,7 +15,7 @@ const BackButton: React.FC<DynamicBackButtonProps> = ({
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 hover:text-black text-gray-400 my-5 transition-all">
+      className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[#174c43] hover:underline">
       <FaArrowLeft />
       <span>{label}</span>
     </Link>

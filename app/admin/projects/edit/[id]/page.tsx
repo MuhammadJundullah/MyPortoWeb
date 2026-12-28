@@ -46,7 +46,7 @@ export default function EditProject({
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-screen mx-10 w-6xl mx-auto">
+      <div className="flex items-center justify-center py-20 w-full">
         <Loading />
       </div>
     );
@@ -124,12 +124,13 @@ export default function EditProject({
 
 
   return (
-    <div className="always-light-page mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 text-[#1f2a2a] sm:px-6">
+    <div className="mx-auto w-full max-w-3xl">
       <div>
         <BackButton href="/admin/projects" />
       </div>
 
-      <AdminForm label="Simpan Perubahan" onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+      <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Edit proyek</h1>
         <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
             <UpdatePhotoInput
             id="photo"

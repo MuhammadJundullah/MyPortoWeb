@@ -26,23 +26,23 @@ export default async function ManageBlog({ searchParams }: { searchParams: Promi
   });
   if (!user) redirect("/login");
   return (
-    <section className="mx-auto max-w-6xl py-10 sm:px-4">
+    <section>
       <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold">Blog</h1>
+        <h1>Blog</h1>
         <div className="flex items-center gap-5 text-sm font-semibold">
           <Link href={`/${user.username}/blog`}>Lihat blog ↗</Link>
-          <Link href="/admin/blog?edit=new" className="rounded-full bg-[#0F3D3E] px-5 py-3 text-white">+ Tulis artikel</Link>
+          <Link href="/admin/blog?edit=new" className="admin-primary">+ Tulis artikel</Link>
         </div>
       </div>
-      <div className="divide-y divide-slate-100 rounded-3xl bg-white px-6 shadow-sm">
+      <div className="divide-y divide-[#e4e4e0] border-t border-[#e4e4e0]">
         {!user.posts.length && <p className="py-14 text-center text-slate-500">Belum ada artikel. Pilih Tulis artikel untuk memulai.</p>}
         {user.posts.map(post => (
           <div key={post.id} className="flex items-center justify-between gap-4 py-5">
             <div className="min-w-0">
-              <p className="text-sm text-slate-500">{post.publishedAt ? "Terbit" : "Draf"} · Diedit {post.updatedAt.toLocaleDateString("id-ID")}</p>
+              <p className="font-mono text-xs text-[#626262]">{post.publishedAt ? "Terbit" : "Draf"} · Diedit {post.updatedAt.toLocaleDateString("id-ID")}</p>
               <h2 className="mt-1 break-words text-lg font-semibold">{post.title}</h2>
             </div>
-            <Link className="rounded-full border px-4 py-2 text-sm font-semibold" href={`/admin/blog?edit=${post.id}`}>Edit</Link>
+            <Link className="rounded-[5px] border px-4 py-2 text-sm font-medium" href={`/admin/blog?edit=${post.id}`}>Edit</Link>
           </div>
         ))}
       </div>

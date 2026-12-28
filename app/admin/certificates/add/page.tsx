@@ -96,17 +96,18 @@ export default function AddCertificate() {
 
 
   return (
-    <div className="sm:mx-auto sm:w-6xl flex flex-col justify-center text-black">
+    <div className="mx-auto w-full max-w-3xl">
       <div>
-        <BackButton href="/admin/projects" />
+        <BackButton href="/admin/certificates" />
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center h-screen w-full">
+        <div className="flex items-center justify-center py-20 w-full">
           <Loading />
         </div>
       ) : (
-        <AdminForm label="Tambah Sertifikat" onSubmit={handleSubmit} className="py-3">
+        <AdminForm label="Tambah sertifikat" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Tambah sertifikat</h1>
           <CertificateFields certificate={certificate} onChange={handleChange}>
             <PhotoUpload
               id="photo"

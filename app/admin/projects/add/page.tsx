@@ -107,17 +107,18 @@ export default function AddProject() {
 
 
   return (
-    <div className="always-light-page mx-auto flex w-full max-w-6xl flex-col justify-center px-4 py-6 sm:px-6">
+    <div className="mx-auto w-full max-w-3xl">
       <div>
         <BackButton href="/admin/projects" />
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center h-screen w-full">
+        <div className="flex items-center justify-center py-20 w-full">
           <Loading />
         </div>
       ) : (
-        <AdminForm label="Tambah proyek" onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <AdminForm label="Tambah proyek" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Tambah proyek</h1>
           <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
             <PhotoUpload
               id="image"

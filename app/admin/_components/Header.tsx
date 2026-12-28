@@ -1,11 +1,11 @@
 import React, { forwardRef } from "react";
-import { VscRefresh } from "react-icons/vsc";
-import { FilePlus, Search } from "lucide-react";
+import { Plus, RefreshCw, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 
 interface HeaderProps {
   dynamicText: string;
+  addLabel: string;
   searchKeyword: string;
   setSearchKeyword: (keyword: string) => void;
   isRevalidating: boolean;
@@ -18,6 +18,7 @@ const Header = forwardRef<HTMLInputElement, HeaderProps>(
   (
     {
       dynamicText,
+      addLabel,
       searchKeyword,
       setSearchKeyword,
       isRevalidating,
@@ -28,48 +29,26 @@ const Header = forwardRef<HTMLInputElement, HeaderProps>(
     ref
   ) => {
     return (
-      <div>
-        <div className="sm:my-10">
-          <h1 className="text-3xl font-bold tracking-tight text-[#1f2a2a]">
-            Manage {dynamicText}
-          </h1>
-          <p className="mt-2 text-[#697674]">
-            Kelola {dynamicText.toLowerCase()} kamu dengan rapi dan profesional.
-          </p>
-        </div>
-        <div className="sm:flex gap-3 items-center mb-10">
-          <div className="flex items-center gap-2 my-10 sm:my-0">
-            <Search className="text-[#697674]" />
-            <Input
-              type="text"
-              ref={ref}
-              placeholder={`⌘ + K / Ctrl + K to Search`}
-              className="min-w-3xs border-[#dfe5e2] bg-white placeholder:text-[#9aa5a2] placeholder:font-medium"
-              aria-label="search"
-              value={searchKeyword}
-              onChange={(e) => setSearchKeyword(e.target.value)}
-            />
+      <header className="mb-8">
+        <h1>{dynamicText}</h1>
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+          <div className="relative w-full sm:max-w-xs">
+            <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#626262]" />
+            <Input type="search" ref={ref} placeholder={`Cari ${dynamicText.toLowerCase()}…`}
+              aria-label={`Cari ${dynamicText}`} className="pl-10 md:pr-24"
+              value={searchKeyword} onChange={event => setSearchKeyword(event.target.value)} />
+            <span aria-hidden className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 font-mono text-xs text-[#626262] md:block">Ctrl / ⌘ K</span>
           </div>
-          <div className="border-b border-gray-300 lg:w-7xl sm:block md:block lg:block hidden" />
-          <div className="flex items-center gap-2 rounded-full border border-[#e7ece9] bg-white p-2 shadow-sm">
-            <Link
-              href={newLink}
-              className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#344240] transition-colors hover:bg-[#e8edeb] hover:text-[#0F3D3E]">
-              <FilePlus />
-              <span className="w-19">{dynamicText === "Tools & Technologies" ? "New Tool" : `New ${dynamicText.slice(0, -1)}`}</span>
-            </Link>
-            <button
-              onClick={handleRevalidate}
-              disabled={isRefreshing}
-              className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#344240] transition-colors hover:bg-[#e8edeb] hover:text-[#0F3D3E] disabled:cursor-not-allowed disabled:opacity-50">
-              <VscRefresh
-                className={`w-5 h-5 ${isRevalidating ? "animate-spin" : ""}`}
-              />
-              <span>{isRevalidating ? "Revalidating..." : "Revalidate"}</span>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <button type="button" onClick={handleRevalidate} disabled={isRefreshing || isRevalidating}
+              className="flex items-center gap-2 py-2 text-sm text-[#626262] hover:text-black disabled:opacity-50">
+              <RefreshCw size={15} className={isRevalidating ? "motion-safe:animate-spin" : ""} />
+              {isRevalidating ? "Memperbarui…" : "Perbarui cache"}
             </button>
+            <Link href={newLink} className="admin-primary"><Plus size={16} />{addLabel}</Link>
           </div>
         </div>
-      </div>
+      </header>
     );
   }
 );

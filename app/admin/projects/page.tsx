@@ -66,7 +66,7 @@ const ManageProjects = () => {
       );
 
       showToast("featured" in change
-        ? (change.featured ? "Ditambahkan ke Featured Projects." : "Dikeluarkan dari Featured Projects.")
+        ? (change.featured ? "Ditambahkan ke Selected Projects." : "Dikeluarkan dari Selected Projects.")
         : (change.status === "published" ? "Proyek diterbitkan." : "Proyek diarsipkan."), "success");
     } catch {
       showToast("Gagal memperbarui proyek.", "error");
@@ -78,9 +78,10 @@ const ManageProjects = () => {
 
 
   return (
-    <div className="mx-auto sm:px-4 max-w-6xl min-h-screen">
+    <div className="w-full">
       <Header
-        dynamicText="Projects"
+        dynamicText="Proyek"
+        addLabel="Tambah proyek"
         searchKeyword={searchKeyword}
         ref={searchInputRef}
         setSearchKeyword={setSearchKeyword}
@@ -91,22 +92,22 @@ const ManageProjects = () => {
       />
 
       {showFeaturedGuide && (
-        <aside aria-label="Panduan Featured Projects" className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950 sm:p-5">
-          <Star aria-hidden="true" className="mt-0.5 size-5 shrink-0 fill-amber-400 text-amber-600" />
+        <aside aria-label="Panduan Featured Projects" className="mb-6 flex items-start gap-3 border-l-2 border-[#174c43] bg-[#edf2ef] p-4 text-[#174c43] sm:p-5">
+          <Star aria-hidden="true" className="mt-0.5 size-5 shrink-0 fill-[#174c43]" />
           <div className="flex-1">
             <h2 className="font-semibold">Pilih proyek unggulan untuk portofolio Anda</h2>
             <p className="mt-1 text-sm leading-6">
               Klik bintang <strong>Featured</strong> pada kartu proyek untuk menampilkannya di bagian <strong>Featured Projects</strong>. Klik lagi untuk membatalkan pilihan.
             </p>
             <p className="mt-1 text-sm leading-6">
-              Hanya proyek berstatus <strong>Published</strong> yang tampil. Pengunjung tetap bisa melihat semua proyek yang diterbitkan melalui tombol <strong>Other Projects</strong>.
+              Semua proyek berstatus <strong>Published</strong> bisa dilihat lewat <strong>Other Projects</strong>.
             </p>
           </div>
           <button
             type="button"
             aria-label="Tutup panduan Featured Projects"
             onClick={() => setShowFeaturedGuide(false)}
-            className="-m-1 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-amber-100">
+            className="-m-1 grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-black/5">
             <X size={18} />
           </button>
         </aside>
@@ -131,7 +132,7 @@ const ManageProjects = () => {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredProjects.map((project) => (
             <Card
               key={project.id}
@@ -145,8 +146,8 @@ const ManageProjects = () => {
                     aria-pressed={project.featured}
                     disabled={savingFeatured !== null}
                     onClick={() => updateProject(project.id, { featured: !project.featured })}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-amber-400 aria-pressed:border-amber-300 aria-pressed:bg-amber-50 aria-pressed:text-amber-900 disabled:opacity-60">
-                    <Star size={15} fill={project.featured ? "#fbbf24" : "none"} />
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[5px] border border-[#d8dcd8] px-2 py-1.5 text-xs font-medium text-[#626262] transition hover:border-[#174c43] aria-pressed:border-[#174c43] aria-pressed:bg-[#edf2ef] aria-pressed:text-[#174c43] disabled:opacity-60">
+                    <Star size={15} fill={project.featured ? "currentColor" : "none"} />
                     {savingFeatured === project.id ? "Menyimpan…" : "Featured"}
                   </button>
                 </div>

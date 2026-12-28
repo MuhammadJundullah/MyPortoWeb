@@ -84,17 +84,18 @@ export default function AddWorkExperience() {
 
 
   return (
-    <div className="sm:mx-auto sm:w-6xl flex flex-col justify-center text-black">
+    <div className="mx-auto w-full max-w-3xl">
       <div>
         <BackButton href="/admin/work-experiences" />
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center h-screen w-full">
+        <div className="flex items-center justify-center py-20 w-full">
           <Loading />
         </div>
       ) : (
-        <AdminForm label="Tambah Work Experience" onSubmit={handleSubmit} className="py-3">
+        <AdminForm label="Tambah pengalaman" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Tambah pengalaman</h1>
           <ExperienceFields experience={experience} handleChange={handleChange}
             jobdesks={jobdesks} setJobdesks={setJobdesks} />
         </AdminForm>

@@ -90,8 +90,8 @@ export default function ManageEducations() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-3xl font-bold">Kelola Pendidikan</h1>
+    <div>
+      <h1>Pendidikan</h1>
       <p className="mt-2 text-gray-500">
         Tambah dan kelola pendidikan yang tampil pada portofoliomu.
       </p>
@@ -99,7 +99,7 @@ export default function ManageEducations() {
       <form
         ref={formRef}
         onSubmit={submit}
-        className="my-8 grid scroll-mt-8 gap-4 rounded-xl border bg-white p-6 text-gray-900 shadow-sm md:grid-cols-2">
+        className="my-8 grid scroll-mt-8 gap-4 md:grid-cols-2">
         <h2 className="text-xl font-semibold md:col-span-2">
           {editing ? "Edit pendidikan" : "Tambah pendidikan"}
         </h2>
@@ -129,7 +129,7 @@ export default function ManageEducations() {
           required={!editing}
           onChange={(event) => setImage(event.target.files?.[0] || null)}
         />
-        <div className="flex gap-2 md:col-span-2">
+        <div className="flex flex-wrap gap-2 md:col-span-2">
           <Button disabled={busy}>
             {busy
               ? "Menyimpan…"
@@ -149,7 +149,7 @@ export default function ManageEducations() {
         {items.map((item) => (
           <article
             key={item.id}
-            className="flex items-center gap-4 rounded-xl border bg-white p-4 text-gray-900">
+            className="flex flex-wrap items-center gap-4 border-t border-[#e4e4e0] py-5">
             <Image
               src={item.name}
               alt="Logo institusi"
@@ -157,7 +157,7 @@ export default function ManageEducations() {
               height={64}
               className="h-16 w-16 rounded-full object-contain"
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-40">
               <h2 className="font-semibold">{item.school}</h2>
               <p>
                 {item.major} · {item.date}

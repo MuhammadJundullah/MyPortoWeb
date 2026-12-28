@@ -91,8 +91,8 @@ export default function ProfileSettings() {
   }
 
   return (
-    <section className="mb-10 mt-10 rounded-[1.75rem] border border-[#e7ece9] bg-white p-6 shadow-[0_16px_42px_rgba(27,46,43,0.06)] sm:p-8">
-      <h2 className="text-2xl font-bold tracking-tight text-[#1f2a2a]">Identitas Portofolio</h2>
+    <section className="my-10 border-t border-[#e4e4e0] pt-8">
+      <h2 className="text-2xl">Identitas Portofolio</h2>
       <p className="mb-5 mt-1 text-sm text-[#697674]">
         Username publik: /{profile.username}
       </p>

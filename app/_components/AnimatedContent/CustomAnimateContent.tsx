@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
+import styles from "./CardMotion.module.css";
 
 const observers = new Map<number, IntersectionObserver>();
 const callbacks = new WeakMap<Element, () => void>();
@@ -27,51 +28,22 @@ function observe(element: Element, threshold: number, reveal: () => void) {
   return stop;
 }
 
-interface CustomAnimatedContentProps {
-  children: React.ReactNode;
-  distance?: number;
-  direction?: "vertical" | "horizontal";
-  initialOpacity?: number;
-  animateOpacity?: boolean;
-  threshold?: number;
-  delay?: number;
-}
-
-const CustomAnimatedContent: React.FC<CustomAnimatedContentProps> = ({
-  children,
-  distance = 150, 
-  direction = "vertical",
-  initialOpacity = 0,
-  animateOpacity = false,
-  threshold = 1,
-  delay = 0, 
-}) => {
+export default function CustomAnimatedContent({ children }: { children: React.ReactNode }) {
   const domRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (domRef.current) return observe(domRef.current, threshold, () => setVisible(true));
-  }, [threshold]);
-
-  const animationStyles: React.CSSProperties = {
-    transition: `opacity 0.4s ease-out ${delay}s, transform 0.4s ease-out ${delay}s`,
-    opacity: isVisible && animateOpacity ? 1 : initialOpacity,
-    transform: "none",
-  };
-
-  if (!isVisible) {
-    if (direction === "vertical") {
-      animationStyles.transform = `translateY(${distance}px)`;
-    } else if (direction === "horizontal") {
-      animationStyles.transform = `translateX(${distance}px)`;
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
     }
-  }
+    if (!domRef.current) return;
+    return observe(domRef.current, 0.1, () => setVisible(true));
+  }, []);
 
   return (
-    <div ref={domRef} style={animationStyles}>
+    <div ref={domRef} className={styles.item} data-visible={visible}>
       {children}
     </div>
   );
-};
-
-export default CustomAnimatedContent;
+}

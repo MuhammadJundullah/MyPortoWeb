@@ -44,9 +44,10 @@ const ManageTechstacks = () => {
 
 
   return (
-    <div className="mx-auto sm:px-4 max-w-6xl min-h-screen">
+    <div className="w-full">
       <Header
-        dynamicText="Tools & Technologies"
+        dynamicText="Teknologi"
+        addLabel="Tambah teknologi"
         searchKeyword={searchKeyword}
         setSearchKeyword={setSearchKeyword}
         ref={searchInputRef}
@@ -75,7 +76,7 @@ const ManageTechstacks = () => {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredTechstacks.map((techstack) => (
             <Card key={techstack.id} className="h-full flex flex-col">
               {techstack.image && typeof techstack.image === "string" && (
@@ -84,12 +85,12 @@ const ManageTechstacks = () => {
                   alt={techstack.name}
                   width={100}
                   height={50}
-                  className="rounded-lg p-2 mx-auto"
+                  className="mx-auto h-20 w-32 object-contain mix-blend-multiply"
                 />
               )}
 
               <CardHeader>
-                <CardTitle>{techstack.name}</CardTitle>
+                <CardTitle className="text-center">{techstack.name}</CardTitle>
               </CardHeader>
 
               <CardFooter className="flex justify-center gap-2">

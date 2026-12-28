@@ -117,10 +117,10 @@ export default function EditTechStack({
   };
 
   return (
-    <div className="always-light-page mx-auto w-full max-w-6xl px-4 py-6 text-[#1f2a2a] sm:px-6">
+    <div className="mx-auto w-full max-w-3xl">
       <BackButton href="/admin/techstacks" />
-      <AdminForm label="Simpan Perubahan" onSubmit={handleSubmit} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
-        <h1 className="mb-6 text-2xl font-semibold text-[#1f2a2a]">Edit Tool</h1>
+      <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Edit teknologi</h1>
         <TechStackFields name={techstack.name} onChange={handleChange} editing>
             <UpdatePhotoInput
             id="techstack-photo"

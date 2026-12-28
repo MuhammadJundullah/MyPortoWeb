@@ -1,3 +1,5 @@
+import { editorialPage } from "@/app/_sections/PortfolioLayout";
+import styles from "./dashboard.module.css";
 import NavMenu from "./_components/NavMenu";
 import { headers } from "next/headers";
 import { getToken } from "next-auth/jwt";
@@ -20,16 +22,13 @@ export default async function Layout({ children }: { children: React.ReactNode }
   ]);
 
   return (
-    <main className="admin-shell mx-5 flex min-h-screen flex-col py-5 sm:mx-10">
-      <div className="mx-auto w-full max-w-6xl sm:px-4">
-        <div className="flex items-end">
-          <NavMenu username={profile?.username || (typeof token?.username === "string" ? token.username : undefined)} />
+    <main className={`${editorialPage} ${styles.dashboard}`}>
+      <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col">
+        <NavMenu username={profile?.username || (typeof token?.username === "string" ? token.username : undefined)} />
+        <div className={styles.content}>{children}</div>
+        <div className="border-t border-[#e4e4e0] py-6">
+          <Footer name={profile?.name || "Sayid"} lastUpdated={lastUpdated} showLinks={false} />
         </div>
-        <div className="border-b border-gray-300 lg:w-full sm:block md:block lg:block hidden mt-5" />
-      </div>
-      <div className="flex-1">{children}</div>
-      <div className="mt-10 sm:w-full sm:mx-0 mx-5">
-        <Footer name={profile?.name || "Sayid"} lastUpdated={lastUpdated} showLinks={false} />
       </div>
     </main>
   );

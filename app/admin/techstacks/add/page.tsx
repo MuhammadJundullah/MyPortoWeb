@@ -83,7 +83,7 @@ export default function AddTechstack() {
   };
 
   return (
-    <div className="sm:mx-auto sm:w-6xl flex flex-col justify-center text-black">
+    <div className="mx-auto w-full max-w-3xl">
       <div>
         <BackButton href="/admin/techstacks" />
       </div>
@@ -97,7 +97,8 @@ export default function AddTechstack() {
           </div>
         </div>
       ) : (
-        <AdminForm label="Tambah tool" onSubmit={handleSubmit} className="py-3 pb-20 mb-20">
+        <AdminForm label="Tambah teknologi" onSubmit={handleSubmit}>
+          <h1 className="mb-9">Tambah teknologi</h1>
           <TechStackFields name={techstack.name} onChange={handleChange}>
             <PhotoUpload
               id="project-image"

@@ -1,0 +1,20 @@
+.page {
+  background: #fafaf8;
+  color: #171717;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  overflow-wrap: anywhere;
+  --font-mono: var(--portfolio-mono), monospace;
+}
+
+.page section[id] {
+  scroll-margin-top: 6rem;
+}
+
+.page a:focus-visible {
+  outline: 2px solid #174c43;
+  outline-offset: 5px;
+}
+
+.page a:hover {
+  color: #174c43;
+}
