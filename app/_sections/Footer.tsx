@@ -20,9 +20,9 @@ const Footer = ({ name = "Sayid", instagram, twitter, lastUpdated, showLinks = t
               </p>
             </div>
           </div>
-          {showLinks && <ul className="flex justify-start gap-4 text-[#52615e] sm:justify-end">
-            <li><Link href="/register" className="text-sm hidden sm:block underline transition hover:opacity-75">Buat portofolio</Link></li>
-            <li><Link href="/login" className="text-sm underline transition hover:opacity-75">Masuk</Link></li>
+          {showLinks && <ul className="flex items-center justify-start gap-4 whitespace-nowrap text-sm text-[#52615e] sm:justify-end">
+            <li className="hidden sm:block"><Link href="/register" className="underline transition hover:opacity-75">Buat portofolio</Link></li>
+            <li><Link href="/login" className="underline transition hover:opacity-75">Masuk</Link></li>
             {instagram && <li>
               <a
                 href={`https://www.instagram.com/${instagram.replace(/^@/, "")}`}
