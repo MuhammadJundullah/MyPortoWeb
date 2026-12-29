@@ -1,3 +1,4 @@
+import { editorialPage } from "@/app/_sections/PortfolioLayout";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -47,8 +48,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 function Byline({ category, publishedAt }: { category: string | null; publishedAt: Date | null }) {
-  return <div className="flex flex-wrap items-center gap-3 text-sm text-[#52615e]">
-    {category && <span className="rounded-full bg-[#e1eae7] px-3 py-1 font-semibold text-[#0F3D3E]">{category}</span>}
+  return <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[#626262] sm:text-sm">
+    {category && <span className="text-[#174c43]">{category}</span>}
     <time dateTime={publishedAt?.toISOString()}>{publishedAt?.toLocaleDateString("id-ID", { dateStyle: "long" })}</time>
   </div>;
 }
@@ -61,43 +62,72 @@ export default async function Blog({ params }: Props) {
     select: { id: true, title: true, photo: true, summary: true, category: true, publishedAt: true },
   });
   return (
-    <main className="min-h-screen bg-[#f1f4f3] px-5 py-8 text-[#1f2a2a] sm:py-14 [overflow-wrap:anywhere]">
-      <div className="mx-auto max-w-6xl">
-        <Link href={post ? base : `/${user.username}`} className="inline-flex items-center gap-2 rounded-full bg-[#0F3D3E] px-5 py-3 text-sm font-semibold text-white">
-          <ArrowLeft size={16} /> {post ? "Semua artikel" : "Portofolio"} · {author}
-        </Link>
-        {post ? (
-          <article className="mt-10 rounded-[2rem] bg-white p-6 shadow-sm sm:p-12">
-            <Byline {...post} />
-            <h1 className="my-5 text-3xl font-bold tracking-tight sm:text-5xl">{post.title}</h1>
-            {post.summary && <p className="mb-6 text-xl text-[#52615e]">{post.summary}</p>}
-            {post.photo && <Image src={post.photo} alt="" width={1024} height={576} className="my-8 h-auto w-full rounded-2xl" />}
-            {html === null ? (
-              <div className="mt-8 whitespace-pre-wrap text-lg leading-8">{post.content}</div>
-            ) : (
-              <div className={`mt-8 text-lg leading-8 ${styles.content}`} dangerouslySetInnerHTML={{ __html: html }} />
-            )}
-          </article>
-        ) : (
-          <>
-            <h1 className="my-10 text-4xl font-bold tracking-tight sm:text-6xl">Blog {author}</h1>
-            {!posts.length && <p className="rounded-3xl bg-white p-10 text-center">Belum ada artikel yang diterbitkan.</p>}
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map(item => (
-                <Link key={item.id} href={`${base}/${item.id}`} className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm transition hover:shadow-lg">
-                  {item.photo && <Image src={item.photo} alt="" width={720} height={405} className="aspect-video w-full object-cover" />}
-                  <div className="flex flex-1 flex-col p-6">
-                    <Byline {...item} />
-                    <h2 className="my-4 text-2xl font-bold">{item.title}</h2>
-                    <p className="line-clamp-3 text-[#52615e]">{item.summary}</p>
-                    <span className="mt-auto flex items-center gap-2 pt-6 font-semibold text-[#0F3D3E]">Baca artikel <ArrowUpRight size={17} /></span>
-                  </div>
-                </Link>
+    <div className={editorialPage}>
+      <div className="mx-auto min-h-screen max-w-6xl">
+        <nav aria-label="Navigasi blog" className="flex min-h-20 flex-wrap items-center justify-between gap-4 border-b border-[#e4e4e0] py-5 text-sm font-medium">
+          <Link href={post ? base : `/${user.username}`} className="inline-flex items-center gap-2 text-[#174c43]">
+            <ArrowLeft size={17} /> {post ? "Semua artikel" : "Portofolio"}
+          </Link>
+          <Link href={post ? `/${user.username}` : `/${user.username}/projects`} className="inline-flex items-center gap-1">
+            {post ? "Portofolio" : "Semua proyek"} <ArrowUpRight size={16} />
+          </Link>
+        </nav>
+        <main className="py-12 sm:py-20">
+          {post ? (
+            <article>
+              <header>
+                <Byline {...post} />
+                <h1 className={styles.title}>{post.title}</h1>
+                <p className="mt-6 text-sm text-[#626262]">
+                  Oleh <Link href={`/${user.username}`} className="font-medium text-[#174c43] hover:underline">{author}</Link>
+                </p>
+                {post.summary && <p className="mt-8 max-w-4xl text-lg leading-relaxed tracking-tight text-[#626262] sm:text-2xl">{post.summary}</p>}
+              </header>
+              {post.photo && (
+                <Image src={post.photo} alt="" width={1440} height={810} priority
+                  sizes="(max-width: 1280px) 90vw, 1152px"
+                  className="mt-10 h-auto max-h-[80vh] w-full rounded-[6px] bg-[#eeefeb] object-contain sm:mt-14" />
+              )}
+              {html === null ? (
+                <div className={`${styles.content} whitespace-pre-wrap`}>{post.content}</div>
+              ) : (
+                <div className={styles.content} dangerouslySetInnerHTML={{ __html: html }} />
+              )}
+            </article>
+          ) : (
+            <>
+              <header className="mb-10 sm:mb-16">
+                <p className="font-mono text-sm text-[#174c43]">{author} / Blog</p>
+                <h1 className={styles.title}>Semua artikel</h1>
+              </header>
+              {!posts.length && <p className="border-t border-[#e4e4e0] py-8 text-[#626262]">Belum ada artikel yang diterbitkan.</p>}
+              {posts.map((item, index) => (
+                <article key={item.id} className="border-t border-[#e4e4e0] py-8 sm:py-12">
+                  <Link href={`${base}/${item.id}`} className="group grid items-center gap-6 md:grid-cols-[1fr_34%] md:gap-12">
+                    <div className={item.photo ? "" : "md:col-span-2"}>
+                      <Byline {...item} />
+                      <h2 className="my-4 max-w-4xl text-balance text-2xl font-medium leading-tight tracking-[-0.04em] sm:text-4xl">
+                        {item.title}
+                      </h2>
+                      {item.summary && <p className="line-clamp-3 max-w-3xl leading-7 text-[#626262]">{item.summary}</p>}
+                      <span className="mt-6 inline-flex items-center gap-1 border-b border-[#174c43]/40 pb-1 text-sm font-medium text-[#174c43]">
+                        Baca artikel <ArrowUpRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                    {item.photo && (
+                      <div className="order-first overflow-hidden rounded-[6px] bg-[#eeefeb] md:order-last">
+                        <Image src={item.photo} alt="" width={800} height={500} priority={index === 0}
+                          sizes="(max-width: 767px) 90vw, (max-width: 1280px) 31vw, 392px"
+                          className="aspect-[16/10] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]" />
+                      </div>
+                    )}
+                  </Link>
+                </article>
               ))}
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </main>
       </div>
-    </main>
+    </div>
   );
 }
