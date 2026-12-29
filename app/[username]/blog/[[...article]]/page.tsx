@@ -1,4 +1,5 @@
 import { editorialPage } from "@/app/_sections/PortfolioLayout";
+import Footer from "@/app/_sections/Footer";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -59,11 +60,15 @@ export default async function Blog({ params }: Props) {
   const posts = post ? [] : await prisma.blogPost.findMany({
     where: { ownerId: user.id, publishedAt: { not: null } },
     orderBy: { publishedAt: "desc" },
-    select: { id: true, title: true, photo: true, summary: true, category: true, publishedAt: true },
+    select: { id: true, title: true, photo: true, summary: true, category: true, publishedAt: true, updatedAt: true },
   });
+  const lastUpdated = post?.updatedAt ?? posts.reduce<Date | null>(
+    (latest, item) => !latest || item.updatedAt > latest ? item.updatedAt : latest,
+    null,
+  );
   return (
     <div className={editorialPage}>
-      <div className="mx-auto min-h-screen max-w-6xl">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col">
         <nav aria-label="Navigasi blog" className="flex min-h-20 flex-wrap items-center justify-between gap-4 border-b border-[#e4e4e0] py-5 text-sm font-medium">
           <Link href={post ? base : `/${user.username}`} className="inline-flex items-center gap-2 text-[#174c43]">
             <ArrowLeft size={17} /> {post ? "Semua artikel" : "Portofolio"}
@@ -72,7 +77,7 @@ export default async function Blog({ params }: Props) {
             {post ? "Portofolio" : "Semua proyek"} <ArrowUpRight size={16} />
           </Link>
         </nav>
-        <main className="py-12 sm:py-20">
+        <main className="flex-1 py-12 sm:py-20">
           {post ? (
             <article>
               <header>
@@ -127,6 +132,14 @@ export default async function Blog({ params }: Props) {
             </>
           )}
         </main>
+        <div className="border-t border-[#e4e4e0] py-6">
+          <Footer
+            name={author}
+            instagram={user.instagram || undefined}
+            twitter={user.twitter || undefined}
+            lastUpdated={lastUpdated}
+          />
+        </div>
       </div>
     </div>
   );
