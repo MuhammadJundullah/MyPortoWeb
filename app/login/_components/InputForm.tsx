@@ -76,14 +76,6 @@ export default function InputForm() {
     }
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center w-full">
-        <Loading />
-      </div>
-    );
-  }
-
   return (
     <Form {...form}>
       <form
@@ -128,12 +120,13 @@ export default function InputForm() {
         />
         <ErrorMessage />
         <button
+          disabled={isLoading}
           type="submit"
           data-sitekey="6LcXUmsrAAAAAJbBituIcTz_cnU2oAZvJV6z0TnH"
           data-callback="onSubmitCaptcha"
           data-action="submit"
           className={`g-recaptcha ${authButton}`}>
-          Masuk <ArrowRight size={17} />
+          {isLoading ? <Loading variant="inline" label="Masuk" /> : <>Masuk <ArrowRight size={17} /></>}
         </button>
       </form>
       {toast && <Toast message={toast.message} type={toast.type} />}

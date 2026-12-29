@@ -151,31 +151,18 @@ export default function EditWorkExperience() {
   };
 
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-20 w-full">
-        <Loading />
-      </div>
-    );
-  }
-
+  if (isLoading) return <Loading />;
   return (
     <div className="mx-auto w-full max-w-3xl">
       <div>
         <BackButton href="/admin/work-experiences" />
       </div>
 
-      {isSaving ? (
-        <div className="flex items-center justify-center py-20 w-full">
-          <Loading />
-        </div>
-      ) : (
-        <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
-          <h1 className="mb-9">Edit pengalaman</h1>
-          <ExperienceFields experience={experience} handleChange={handleChange}
-            jobdesks={jobdesks} setJobdesks={setJobdesks} />
-        </AdminForm>
-      )}
+      <AdminForm busy={isSaving} label="Simpan perubahan" onSubmit={handleSubmit}>
+        <h1 className="mb-9">Edit pengalaman</h1>
+        <ExperienceFields experience={experience} handleChange={handleChange}
+          jobdesks={jobdesks} setJobdesks={setJobdesks} />
+      </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );

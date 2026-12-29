@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
-import Loading from "@/app/_components/Loading";
 import BackButton from "@/app/admin/_components/BackButton";
 import ExperienceFields from "@/app/admin/_components/ExperienceFields";
 import AdminForm from "@/app/admin/_components/AdminForm";
@@ -89,17 +88,11 @@ export default function AddWorkExperience() {
         <BackButton href="/admin/work-experiences" />
       </div>
 
-      {isLoading ? (
-        <div className="flex items-center justify-center py-20 w-full">
-          <Loading />
-        </div>
-      ) : (
-        <AdminForm label="Tambah pengalaman" onSubmit={handleSubmit}>
-          <h1 className="mb-9">Tambah pengalaman</h1>
-          <ExperienceFields experience={experience} handleChange={handleChange}
-            jobdesks={jobdesks} setJobdesks={setJobdesks} />
-        </AdminForm>
-      )}
+      <AdminForm busy={isLoading} label="Tambah pengalaman" onSubmit={handleSubmit}>
+        <h1 className="mb-9">Tambah pengalaman</h1>
+        <ExperienceFields experience={experience} handleChange={handleChange}
+          jobdesks={jobdesks} setJobdesks={setJobdesks} />
+      </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );

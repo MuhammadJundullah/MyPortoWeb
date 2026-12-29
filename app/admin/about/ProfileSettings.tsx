@@ -1,5 +1,6 @@
 "use client";
 
+import Loading from "@/app/_components/Loading";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ const emptyProfile: Profile = {
 export default function ProfileSettings() {
   const [profile, setProfile] = useState(emptyProfile);
   const [photo, setPhoto] = useState<File | null>(null);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const { toast, showToast } = useToast();
   const preview = useMemo(
@@ -52,6 +54,8 @@ export default function ProfileSettings() {
         if (result.data) setProfile({ ...emptyProfile, ...result.data });
       } catch {
         showToast("Gagal memuat data identitas profil.", "error");
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -89,6 +93,8 @@ export default function ProfileSettings() {
       setSaving(false);
     }
   }
+
+  if (loading) return <Loading />;
 
   return (
     <section className="my-10 border-t border-[#e4e4e0] pt-8">
@@ -212,7 +218,7 @@ export default function ProfileSettings() {
             disabled={saving}
             className="cursor-pointer" 
           >
-            {saving ? "Menyimpan…" : "Simpan identitas"}
+            {saving ? <Loading variant="inline" label="Menyimpan" /> : "Simpan identitas"}
           </Button>
         </div>
       </form>

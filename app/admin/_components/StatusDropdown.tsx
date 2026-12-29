@@ -10,7 +10,7 @@ import {
 import { CheckCircle2, Archive } from "lucide-react";
 
 interface StatusDropdownProps {
-  currentStatus: "published" | "archived";
+  currentStatus: "published" | "archived" | "draft";
   onStatusChange: (newStatus: "published" | "archived") => void;
 }
 

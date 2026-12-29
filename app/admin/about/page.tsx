@@ -24,6 +24,7 @@ interface About {
 const ManageAbout = () => {
   const { toast, showToast } = useToast();
   const [aboutData, setAboutData] = useState<About | null>(null);
+  const [saving, setSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isRevalidating, setRevalidating] = useState(false);
@@ -35,7 +36,6 @@ const ManageAbout = () => {
   });
 
   const fetchAboutData = async () => {
-    setIsLoading(true);
     try {
       const response = await fetch("/api/about");
       if (!response.ok) throw new Error("Gagal memuat data profil.");
@@ -98,7 +98,7 @@ const ManageAbout = () => {
     if (!aboutData) return;
 
     try {
-      setIsLoading(true);
+      setSaving(true);
       const response = await fetch(`/api/about?id=${aboutData.id}`, {
         method: "PUT",
         headers: {
@@ -116,7 +116,7 @@ const ManageAbout = () => {
     } catch {
       showToast("Gagal memperbarui profil.", "error");
     } finally {
-      setIsLoading(false);
+      setSaving(false);
     }
   };
 
@@ -129,29 +129,21 @@ const ManageAbout = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleRefresh}
-            disabled={isRefreshing}
+            disabled={isRefreshing || saving}
             className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 transition-colors rounded-md hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer">
-            <VscRefresh
-              className={`w-5 h-5 ${isRefreshing ? "animate-spin" : ""}`}
-            />
-            <span>{isRefreshing ? "Memuat…" : "Muat ulang"}</span>
+            {isRefreshing ? <Loading variant="inline" /> : <><VscRefresh className="size-5" /> Muat ulang</>}
           </button>
           <button
             onClick={handleRevalidate}
             disabled={isRevalidating}
             className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 transition-colors rounded-md hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer">
-            <VscRefresh
-              className={`w-5 h-5 ${isRevalidating ? "animate-spin" : ""}`}
-            />
-            <span>{isRevalidating ? "Memperbarui…" : "Perbarui cache"}</span>
+            {isRevalidating ? <Loading variant="inline" label="Memperbarui" /> : <><VscRefresh className="size-5" /> Perbarui cache</>}
           </button>
         </div>
       </div>
 
       {isLoading ? (
-        <div className="text-center py-20 my-20">
-          <Loading />
-        </div>
+        <Loading />
       ) : (
         <div className="max-w-3xl">
           {aboutData && (
@@ -189,6 +181,7 @@ const ManageAbout = () => {
                       Role:
                     </label>
                     <Input
+                      disabled={saving}
                       id="role"
                       value={editedAbout.role}
                       onChange={(e) =>
@@ -205,6 +198,7 @@ const ManageAbout = () => {
                       Tentang Saya:
                     </label>
                     <Textarea
+                      disabled={saving}
                       id="about-me"
                       value={editedAbout.about}
                       onChange={(e) =>
@@ -221,6 +215,7 @@ const ManageAbout = () => {
                       Yang Saya Kerjakan:
                     </label>
                     <Textarea
+                      disabled={saving}
                       id="what-i-do"
                       value={editedAbout.what_i_do}
                       onChange={(e) =>
@@ -234,13 +229,13 @@ const ManageAbout = () => {
                   </div>
                   <div className="flex gap-2">
                     <Button
-                      onClick={handleUpdate}
+                      disabled={saving || isRefreshing} onClick={handleUpdate}
                       className="flex items-center gap-2">
-                      <Save size={16} /> Simpan
+                      {saving ? <Loading variant="inline" label="Menyimpan" /> : <><Save size={16} /> Simpan</>}
                     </Button>
                     <Button
                       variant="outline"
-                      onClick={() => setIsEditing(false)}
+                      disabled={saving} onClick={() => setIsEditing(false)}
                       className="flex items-center gap-2 text-red-500">
                       <X size={16} /> Batal
                     </Button>

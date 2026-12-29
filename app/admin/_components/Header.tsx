@@ -1,3 +1,4 @@
+import Loading from "@/app/_components/Loading";
 import React, { forwardRef } from "react";
 import { Plus, RefreshCw, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -42,8 +43,7 @@ const Header = forwardRef<HTMLInputElement, HeaderProps>(
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <button type="button" onClick={handleRevalidate} disabled={isRefreshing || isRevalidating}
               className="flex items-center gap-2 py-2 text-sm text-[#626262] hover:text-black disabled:opacity-50">
-              <RefreshCw size={15} className={isRevalidating ? "motion-safe:animate-spin" : ""} />
-              {isRevalidating ? "Memperbarui…" : "Perbarui cache"}
+              {isRevalidating ? <Loading variant="inline" label="Memperbarui" /> : <><RefreshCw size={15} /> Perbarui cache</>}
             </button>
             <Link href={newLink} className="admin-primary"><Plus size={16} />{addLabel}</Link>
           </div>

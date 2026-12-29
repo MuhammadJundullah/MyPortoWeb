@@ -1,5 +1,6 @@
 "use client";
 
+import Loading from "@/app/_components/Loading";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Delete } from "lucide-react";
@@ -14,10 +15,12 @@ type Education = EducationsType & { id: number };
 const blankForm = { school: "", major: "", date: "" };
 
 export default function ManageEducations() {
+  const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<Education[]>([]);
   const [form, setForm] = useState(blankForm);
   const [image, setImage] = useState<File | null>(null);
   const [editing, setEditing] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const { toast, showToast } = useToast();
@@ -30,7 +33,8 @@ export default function ManageEducations() {
   }
 
   useEffect(() => {
-    refresh().catch(() => showToast("Gagal memuat data pendidikan.", "error"));
+    refresh().catch(() => showToast("Gagal memuat data pendidikan.", "error"))
+      .finally(() => setLoading(false));
   }, []);
 
   function edit(item: Education) {
@@ -76,6 +80,7 @@ export default function ManageEducations() {
   async function remove(id: number) {
     if (!window.confirm("Yakin ingin menghapus data pendidikan ini?")) return;
 
+    setDeleting(id);
     try {
       const response = await fetch(`/api/educations?id=${id}`, {
         method: "DELETE",
@@ -86,6 +91,8 @@ export default function ManageEducations() {
       showToast("Data pendidikan berhasil dihapus.", "success");
     } catch {
       showToast("Gagal menghapus data pendidikan.", "error");
+    } finally {
+      setDeleting(null);
     }
   }
 
@@ -132,7 +139,7 @@ export default function ManageEducations() {
         <div className="flex flex-wrap gap-2 md:col-span-2">
           <Button disabled={busy}>
             {busy
-              ? "Menyimpan…"
+              ? <Loading variant="inline" label="Menyimpan" />
               : editing
                 ? "Simpan perubahan"
                 : "Tambah pendidikan"}
@@ -145,6 +152,7 @@ export default function ManageEducations() {
         </div>
       </form>
 
+      {loading && <Loading />}
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((item) => (
           <article
@@ -170,9 +178,9 @@ export default function ManageEducations() {
               type="button"
               variant="ghost2"
               className="flex items-center gap-2 hover:cursor-pointer text-red-500"
+              disabled={deleting !== null}
               onClick={() => remove(item.id)}>
-              <Delete size={16} />
-              Hapus
+              {deleting === item.id ? <Loading variant="inline" label="Menghapus" /> : <><Delete size={16} /> Hapus</>}
             </Button>
           </article>
         ))}

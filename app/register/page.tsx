@@ -1,5 +1,6 @@
 "use client";
 
+import Loading from "@/app/_components/Loading";
 import AuthLayout, { authButton, authInput } from "../_components/AuthLayout";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -20,11 +21,16 @@ export default function RegisterPage() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setLoading(true);
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(form)) });
-    const result = await response.json();
-    setLoading(false);
-    if (!response.ok) { setError(result.message || "Pendaftaran gagal."); return; }
-    router.push(`/login?registered=${encodeURIComponent(String(form.get("username")))}`);
+    try {
+      const response = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(form)) });
+      const result = await response.json();
+      if (!response.ok) { setError(result.message || "Pendaftaran gagal."); return; }
+      router.push(`/login?registered=${encodeURIComponent(String(form.get("username")))}`);
+    } catch {
+      setError("Pendaftaran gagal. Periksa koneksi dan coba lagi.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -44,7 +50,7 @@ export default function RegisterPage() {
         ))}
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={loading} className={authButton}>
-          {loading ? "Membuat akun…" : "Daftar"} <ArrowRight size={17} />
+          {loading ? <Loading variant="inline" label="Membuat akun" /> : <>Daftar <ArrowRight size={17} /></>}
         </button>
       </form>
     </AuthLayout>

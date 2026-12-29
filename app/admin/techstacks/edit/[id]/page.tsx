@@ -46,14 +46,7 @@ export default function EditTechStack({
     }
   }, [id, showToast]);
 
-  if (isLoading) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <Loading />
-      </div>
-    );
-  }
-
+  if (isLoading && !techstack) return <Loading />;
   if (!techstack) {
     return (
       <div className="always-light-page mx-auto w-full max-w-3xl px-4 py-6 text-[#1f2a2a] sm:px-6">
@@ -119,7 +112,7 @@ export default function EditTechStack({
   return (
     <div className="mx-auto w-full max-w-3xl">
       <BackButton href="/admin/techstacks" />
-      <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
+      <AdminForm busy={isLoading} label="Simpan perubahan" onSubmit={handleSubmit}>
           <h1 className="mb-9">Edit teknologi</h1>
         <TechStackFields name={techstack.name} onChange={handleChange} editing>
             <UpdatePhotoInput

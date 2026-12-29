@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
-import Loading from "@/app/_components/Loading";
 import PhotoUpload from "../../_components/PhotoUpload";
 import BackButton from "../../_components/BackButton";
 import ProjectFields from "@/app/admin/_components/ProjectFields";
@@ -12,6 +11,7 @@ import AdminForm from "@/app/admin/_components/AdminForm";
 export default function AddProject() {
   const { toast, showToast } = useToast();
 
+  const [uploadKey, setUploadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
 
@@ -91,6 +91,7 @@ export default function AddProject() {
       }
 
       setIsLoading(false);
+      setUploadKey(key => key + 1);
       showToast("Proyek berhasil ditambahkan.", "success");
       setProject({
         judul: "",
@@ -112,25 +113,20 @@ export default function AddProject() {
         <BackButton href="/admin/projects" />
       </div>
 
-      {isLoading ? (
-        <div className="flex items-center justify-center py-20 w-full">
-          <Loading />
-        </div>
-      ) : (
-        <AdminForm label="Tambah proyek" onSubmit={handleSubmit}>
-          <h1 className="mb-9">Tambah proyek</h1>
-          <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
-            <PhotoUpload
-              id="image"
-              label="Lampirkan Foto"
-              name="image"
-              onChange={handleFileChange}
-              accept="image/png, image/jpeg"
-              hint="*Hanya format .png atau .jpeg"
-            />
-          </ProjectFields>
-        </AdminForm>
-      )}
+      <AdminForm busy={isLoading} label="Tambah proyek" onSubmit={handleSubmit}>
+        <h1 className="mb-9">Tambah proyek</h1>
+        <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
+          <PhotoUpload
+            key={uploadKey}
+            id="image"
+            label="Lampirkan Foto"
+            name="image"
+            onChange={handleFileChange}
+            accept="image/png, image/jpeg"
+            hint="*Hanya format .png atau .jpeg"
+          />
+        </ProjectFields>
+      </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );

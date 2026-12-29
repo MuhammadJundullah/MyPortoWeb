@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
-import Loading from "@/app/_components/Loading";
 import BackButton from "@/app/admin/_components/BackButton";
 import PhotoUpload from "@/app/admin/_components/PhotoUpload";
 import CertificateFields from "@/app/admin/_components/CertificateFields";
@@ -12,6 +11,7 @@ import AdminForm from "@/app/admin/_components/AdminForm";
 export default function AddCertificate() {
   const { toast, showToast } = useToast();
 
+  const [uploadKey, setUploadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
 
@@ -79,6 +79,7 @@ export default function AddCertificate() {
       }
 
       setIsLoading(false);
+      setUploadKey(key => key + 1);
       showToast("Sertifikat berhasil ditambahkan.", "success");
       setCertificate({
         name: "",
@@ -101,26 +102,21 @@ export default function AddCertificate() {
         <BackButton href="/admin/certificates" />
       </div>
 
-      {isLoading ? (
-        <div className="flex items-center justify-center py-20 w-full">
-          <Loading />
-        </div>
-      ) : (
-        <AdminForm label="Tambah sertifikat" onSubmit={handleSubmit}>
-          <h1 className="mb-9">Tambah sertifikat</h1>
-          <CertificateFields certificate={certificate} onChange={handleChange}>
-            <PhotoUpload
-              id="photo"
-              label="Foto Sertifikat"
-              name="photo"
-              onChange={handleFileChange}
-              accept="image/png, image/jpeg"
-              hint="*Hanya format .png atau .jpeg, max. 2 MB"
-              required
-            />
-          </CertificateFields>
-        </AdminForm>
-      )}
+      <AdminForm busy={isLoading} label="Tambah sertifikat" onSubmit={handleSubmit}>
+        <h1 className="mb-9">Tambah sertifikat</h1>
+        <CertificateFields certificate={certificate} onChange={handleChange}>
+          <PhotoUpload
+            key={uploadKey}
+            id="photo"
+            label="Foto Sertifikat"
+            name="photo"
+            onChange={handleFileChange}
+            accept="image/png, image/jpeg"
+            hint="*Hanya format .png atau .jpeg, max. 2 MB"
+            required
+          />
+        </CertificateFields>
+      </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useAdminList } from "@/hooks/useAdminList";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -29,10 +30,11 @@ interface WorkExperience {
 const ManageWorkExperiences = () => {
   const {
     toast, showToast, filtered: filteredExperiences, setItems: setExperiences,
-    searchKeyword, setSearchKeyword, searchInputRef, isLoading, setIsLoading,
+    searchKeyword, setSearchKeyword, searchInputRef, isLoading,
     isRevalidating, handleRevalidate, error,
   } = useAdminList<WorkExperience>("work-experiences", "pengalaman kerja", ["company_name","position"]);
 
+  const [deleting, setDeleting] = useState<number | null>(null);
   const handleDelete = async (experienceId: number) => {
     if (
       !confirm(
@@ -41,6 +43,7 @@ const ManageWorkExperiences = () => {
     )
       return;
 
+    setDeleting(experienceId);
     try {
       const response = await fetch(
         `/api/work-experiences?experience_id=${experienceId}`,
@@ -60,7 +63,7 @@ const ManageWorkExperiences = () => {
     } catch {
       showToast("Gagal menghapus pengalaman kerja.", "error");
     } finally {
-      setIsLoading(false);
+      setDeleting(null);
     }
   };
 
@@ -95,15 +98,9 @@ const ManageWorkExperiences = () => {
         newLink="/admin/work-experiences/add"
       />
 
-       {isLoading ? (
-        <div className="text-center py-20 my-20">
-          <div className="text-center py-10">
-            <div className="flex items-center justify-center ">
-              <Loading />
-            </div>
-          </div>
-        </div>
-        ) : filteredExperiences.length === 0 ? (
+      {isLoading ? (
+        <Loading />
+      ) : filteredExperiences.length === 0 ? (
         <div className="text-center py-20">
           <Briefcase className="mx-auto h-12 w-12 text-gray-400 mb-4" />
           <p className="text-gray-500">
@@ -152,9 +149,9 @@ const ManageWorkExperiences = () => {
                 <Button
                   variant="ghost2"
                   className="flex items-center gap-2 hover:cursor-pointer text-red-500"
+                  disabled={deleting !== null}
                   onClick={() => handleDelete(exp.experience_id)}>
-                  <Delete size={16} />
-                  Hapus
+                  {deleting === exp.experience_id ? <Loading variant="inline" label="Menghapus" /> : <><Delete size={16} /> Hapus</>}
                 </Button>
 
                 <Link

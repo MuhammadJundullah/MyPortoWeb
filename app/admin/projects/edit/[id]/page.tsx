@@ -44,14 +44,7 @@ export default function EditProject({
     }
   }, [id, showToast]);
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-20 w-full">
-        <Loading />
-      </div>
-    );
-  }
-
+  if (isLoading && !project) return <Loading />;
   if (!project) {
     return <div className="always-light-page px-4 py-6 text-[#1f2a2a]">Proyek tidak ditemukan.</div>;
   }
@@ -129,7 +122,7 @@ export default function EditProject({
         <BackButton href="/admin/projects" />
       </div>
 
-      <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
+      <AdminForm busy={isLoading} label="Simpan perubahan" onSubmit={handleSubmit}>
           <h1 className="mb-9">Edit proyek</h1>
         <ProjectFields project={project} handleChange={handleChange} handleTextareaChange={handleTextareaChange}>
             <UpdatePhotoInput

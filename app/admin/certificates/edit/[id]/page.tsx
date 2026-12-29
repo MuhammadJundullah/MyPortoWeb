@@ -54,7 +54,7 @@ export default function EditCertificate({ params }: { params: Promise<{ id: stri
     }
   };
 
-  if (isLoading && !certificate) return <div className="always-light-page flex h-screen items-center justify-center"><Loading /></div>;
+  if (isLoading && !certificate) return <Loading />;
   if (!certificate) return <p className="always-light-page p-8">Sertifikat tidak ditemukan.</p>;
 
   const change = (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -63,7 +63,7 @@ export default function EditCertificate({ params }: { params: Promise<{ id: stri
 
   return <div className="mx-auto w-full max-w-3xl">
     <BackButton href="/admin/certificates" />
-    <AdminForm label="Simpan perubahan" onSubmit={handleSubmit}>
+    <AdminForm busy={isLoading} label="Simpan perubahan" onSubmit={handleSubmit}>
           <h1 className="mb-9">Edit sertifikat</h1>
       <CertificateFields certificate={certificate} onChange={change} editing>
             <UpdatePhotoInput id="photo" label="Ubah Foto" name="photo" image={certificate.photo} alt={certificate.name} onChange={(event) => setPhoto(event.target.files?.[0] || null)} />

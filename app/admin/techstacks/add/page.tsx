@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "@/app/login/_components/Toast";
-import Loading from "@/app/_components/Loading";
 import TechStackFields from "@/app/admin/_components/TechStackFields";
 import PhotoUpload from "../../_components/PhotoUpload";
 import BackButton from "../../_components/BackButton";
@@ -12,6 +11,7 @@ import AdminForm from "@/app/admin/_components/AdminForm";
 export default function AddTechstack() {
   const { toast, showToast } = useToast();
 
+  const [uploadKey, setUploadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
 
@@ -71,6 +71,7 @@ export default function AddTechstack() {
       }
 
       setIsLoading(false);
+      setUploadKey(key => key + 1);
       showToast("Alat dan teknologi berhasil ditambahkan.", "success");
       setTechstack({
         name: "",
@@ -88,30 +89,21 @@ export default function AddTechstack() {
         <BackButton href="/admin/techstacks" />
       </div>
 
-      {isLoading ? (
-        <div className="flex items-center justify-center py-20 w-full">
-          <div className="py-20">
-            <div className="py-20">
-              <Loading />
-            </div>
-          </div>
-        </div>
-      ) : (
-        <AdminForm label="Tambah teknologi" onSubmit={handleSubmit}>
-          <h1 className="mb-9">Tambah teknologi</h1>
-          <TechStackFields name={techstack.name} onChange={handleChange}>
-            <PhotoUpload
-              id="project-image"
-              label="Logo tool atau teknologi"
-              name="image"
-              onChange={handleFileChange}
-              accept="image/png, image/jpeg"
-              hint="*Hanya format .png atau .jpeg, tanpa background, max. 2 MB."
-              required
-            />
-          </TechStackFields>
-        </AdminForm>
-      )}
+      <AdminForm busy={isLoading} label="Tambah teknologi" onSubmit={handleSubmit}>
+        <h1 className="mb-9">Tambah teknologi</h1>
+        <TechStackFields name={techstack.name} onChange={handleChange}>
+          <PhotoUpload
+            key={uploadKey}
+            id="project-image"
+            label="Logo tool atau teknologi"
+            name="image"
+            onChange={handleFileChange}
+            accept="image/png, image/jpeg"
+            hint="*Hanya format .png atau .jpeg, tanpa background, max. 2 MB."
+            required
+          />
+        </TechStackFields>
+      </AdminForm>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </div>
   );
