@@ -7,7 +7,7 @@ import { z } from "zod";
 import { signIn } from "next-auth/react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast } from "../_components/Toast";
-import { Button } from "@/components/ui/button";
+import { authButton, authInput } from "@/app/_components/AuthLayout";
 import { useState, useEffect } from "react";
 import Loading from "@/app/_components/Loading";
 import { useSearchParams } from "next/navigation";
@@ -19,14 +19,14 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { ArrowRight } from "lucide-react";
 
 const FormSchema = z.object({
   username: z.string().min(2, {
-    message: "Username must be at least 2 characters.",
+    message: "Username minimal 2 karakter.",
   }),
   password: z.string().min(1, {
-    message: "Password is required.",
+    message: "Masukkan kata sandi.",
   }),
 });
 
@@ -36,7 +36,7 @@ export default function InputForm() {
 
   useEffect(() => {
     if (callbackUrl) {
-      showToast("Session expired. Please login again.", "error");
+      showToast("Sesi berakhir. Silakan masuk kembali.", "error");
     }
   }, [callbackUrl]);
 
@@ -63,7 +63,7 @@ export default function InputForm() {
 
       if (result?.error) {
         setLoading(false);
-        showToast("Login failed: Invalid credentials", "error");
+        showToast("Username, email, atau kata sandi salah.", "error");
       }
 
       if (result?.url) {
@@ -72,7 +72,7 @@ export default function InputForm() {
     } catch (error) {
       setLoading(false);
       console.error("Login failed:", error);
-      showToast("An unexpected error occurred", "error");
+      showToast("Terjadi kesalahan. Silakan coba lagi.", "error");
     }
   }
 
@@ -89,19 +89,18 @@ export default function InputForm() {
       <form
         id="login-form"
         onSubmit={form.handleSubmit(onSubmit)}
-        className="w-full space-y-6">
+        className="w-full space-y-5">
         <FormField
           control={form.control}
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-medium text-[#344240]">Username atau email</FormLabel>
+              <FormLabel className="text-sm font-medium">Username atau email</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="username atau email"
+                <input
                   {...field}
-                  autoComplete="false"
-                  className="border-[#dfe5e2] bg-white placeholder:text-[#9aa5a2]"
+                  autoComplete="username"
+                  className={authInput}
                 />
               </FormControl>
               <FormMessage />
@@ -114,14 +113,13 @@ export default function InputForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-medium text-[#344240]">Password</FormLabel>
+              <FormLabel className="text-sm font-medium">Kata sandi</FormLabel>
               <FormControl>
-                <Input
+                <input
                   type="password"
-                  placeholder="ur passsword"
                   {...field}
-                  autoComplete="false"
-                  className="border-[#dfe5e2] bg-white placeholder:text-[#9aa5a2]"
+                  autoComplete="current-password"
+                  className={authInput}
                 />
               </FormControl>
               <FormMessage />
@@ -129,21 +127,16 @@ export default function InputForm() {
           )}
         />
         <ErrorMessage />
-        <Button
+        <button
           type="submit"
           data-sitekey="6LcXUmsrAAAAAJbBituIcTz_cnU2oAZvJV6z0TnH"
           data-callback="onSubmitCaptcha"
           data-action="submit"
-          className="g-recaptcha w-full bg-[#0F3D3E] text-white hover:bg-[#185253] cursor-pointer">
-          Login
-        </Button>
+          className={`g-recaptcha ${authButton}`}>
+          Masuk <ArrowRight size={17} />
+        </button>
       </form>
       {toast && <Toast message={toast.message} type={toast.type} />}
     </Form>
   );
 }
-
-
-
-
-

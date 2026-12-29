@@ -166,16 +166,6 @@ select {
   background-color: #e8edeb !important;
 }
 
-.auth-register form button {
-  border-radius: 9999px;
-  background: #0f3d3e;
-  color: #fff;
-}
-
-.auth-register > section > a {
-  color: #697674;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
