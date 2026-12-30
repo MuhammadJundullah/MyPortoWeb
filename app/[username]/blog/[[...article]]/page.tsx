@@ -7,6 +7,7 @@ import { cache } from "react";
 import sanitizeHtml from "sanitize-html";
 import styles from "./article.module.css";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { blogPath, siteUrl } from "@/lib/site-url";
 import prisma from "@/lib/prisma";
 import { getPublicUser } from "@/lib/public-user";
 
@@ -27,7 +28,19 @@ const getBlog = cache(async (username: string, id?: string) => {
         allowProtocolRelative: false,
       })
     : null;
-  return { user, post, html, author: user.name || user.username, base: `/${user.username}/blog` };
+  const posts = post ? [] : await prisma.blogPost.findMany({
+    where: { ownerId: user.id, publishedAt: { not: null } },
+    orderBy: { publishedAt: "desc" },
+    select: { id: true, title: true, photo: true, summary: true, category: true, publishedAt: true, updatedAt: true },
+  });
+  const excerpt = html === null ? post?.content : sanitizeHtml(html, {
+    allowedTags: [],
+    allowedAttributes: {},
+  }).replace(/\s+/g, " ").trim();
+  const author = user.name || user.username;
+  const canonical = siteUrl + blogPath(user.username, post?.id);
+  const description = post?.summary || excerpt?.slice(0, 160) || `Artikel terbaru dari ${author}.`;
+  return { user, post, posts, html, author, base: blogPath(user.username), canonical, description };
 });
 
 async function resolveBlog(params: Props["params"]) {
@@ -37,14 +50,12 @@ async function resolveBlog(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { author, post, html } = await resolveBlog(params);
-  const excerpt = html === null ? post?.content : sanitizeHtml(html, {
-    allowedTags: [],
-    allowedAttributes: {},
-  }).replace(/\s+/g, " ").trim();
+  const { author, post, posts, canonical, description } = await resolveBlog(params);
   return {
     title: `${post?.title || "Blog"} | ${author}`,
-    description: post?.summary || excerpt?.slice(0, 160) || `Artikel terbaru dari ${author}.`,
+    description,
+    alternates: { canonical },
+    robots: { index: Boolean(post || posts.length), follow: true },
   };
 }
 
@@ -56,12 +67,7 @@ function Byline({ category, publishedAt }: { category: string | null; publishedA
 }
 
 export default async function Blog({ params }: Props) {
-  const { user, author, post, html, base } = await resolveBlog(params);
-  const posts = post ? [] : await prisma.blogPost.findMany({
-    where: { ownerId: user.id, publishedAt: { not: null } },
-    orderBy: { publishedAt: "desc" },
-    select: { id: true, title: true, photo: true, summary: true, category: true, publishedAt: true, updatedAt: true },
-  });
+  const { user, author, post, posts, html, base, canonical, description } = await resolveBlog(params);
   const lastUpdated = post?.updatedAt ?? posts.reduce<Date | null>(
     (latest, item) => !latest || item.updatedAt > latest ? item.updatedAt : latest,
     null,
@@ -80,6 +86,20 @@ export default async function Blog({ params }: Props) {
         <main className="flex-1 py-12 sm:py-20">
           {post ? (
             <article>
+              <script type="application/ld+json" dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "BlogPosting",
+                  mainEntityOfPage: canonical,
+                  headline: post.title,
+                  description,
+                  author: { "@type": "Person", name: author, url: siteUrl + base },
+                  datePublished: post.publishedAt?.toISOString(),
+                  dateModified: post.updatedAt.toISOString(),
+                  image: post.photo || undefined,
+                  articleSection: post.category || undefined,
+                }).replace(/</g, "\\u003c"),
+              }} />
               <header>
                 <Byline {...post} />
                 <h1 className={styles.title}>{post.title}</h1>
@@ -108,7 +128,7 @@ export default async function Blog({ params }: Props) {
               {!posts.length && <p className="border-t border-[#e4e4e0] py-8 text-[#626262]">Belum ada artikel yang diterbitkan.</p>}
               {posts.map((item, index) => (
                 <article key={item.id} className="border-t border-[#e4e4e0] py-8 sm:py-12">
-                  <Link href={`${base}/${item.id}`} className="group grid items-center gap-6 md:grid-cols-[1fr_34%] md:gap-12">
+                  <Link href={blogPath(user.username, item.id)} className="group grid items-center gap-6 md:grid-cols-[1fr_34%] md:gap-12">
                     <div className={item.photo ? "" : "md:col-span-2"}>
                       <Byline {...item} />
                       <h2 className="my-4 max-w-4xl text-balance text-2xl font-medium leading-tight tracking-[-0.04em] sm:text-4xl">

@@ -1,3 +1,4 @@
+import { blogDirectory } from "@/lib/site-url";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { editorialPage } from "./_sections/PortfolioLayout";
@@ -111,8 +112,9 @@ export default function Home() {
             <Link href="/register" className={primaryLink}>Buat akun gratis <ArrowRight size={17} /></Link>
           </section>
         </main>
-        <footer className="flex items-center justify-between border-t border-[#e4e4e0] py-8 text-sm text-[#626262]">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e4e4e0] py-8 text-sm text-[#626262]">
           <Link href="/" className="font-medium text-[#171717]">MyPorto</Link>
+          <Link href={blogDirectory} prefetch={false} className="text-[#174c43] hover:underline">Jelajah blog</Link>
           <p>&copy; {new Date().getFullYear()} MyPorto</p>
         </footer>
       </div>

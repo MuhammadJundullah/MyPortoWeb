@@ -1,8 +1,7 @@
+import { blogDirectory, blogPath, siteUrl } from "@/lib/site-url";
 import prisma from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const siteUrl = "https://myporfolioo.vercel.app";
 
 export default async function sitemap() {
   const published = { publishedAt: { not: null } };
@@ -20,17 +19,18 @@ export default async function sitemap() {
   });
 
   return [
-    {
-      url: `${siteUrl}/`,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: `${siteUrl}/` },
+    { url: siteUrl + blogDirectory },
     ...authors.flatMap(({ username, posts }) => {
-      const blogUrl = `${siteUrl}/${encodeURIComponent(username)}/blog`;
+      if (!posts.length) return [];
+      const lastModified = posts.reduce(
+        (latest, post) => post.updatedAt > latest ? post.updatedAt : latest,
+        posts[0].updatedAt,
+      );
       return [
-        { url: blogUrl },
+        { url: siteUrl + blogPath(username), lastModified },
         ...posts.map(({ id, updatedAt }) => ({
-          url: `${blogUrl}/${encodeURIComponent(id)}`,
+          url: siteUrl + blogPath(username, id),
           lastModified: updatedAt,
         })),
       ];
