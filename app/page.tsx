@@ -1,3 +1,4 @@
+import { version } from "@/package.json";
 import { blogDirectory } from "@/lib/site-url";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -24,7 +25,7 @@ function PortfolioPreview() {
   return (
     <figure className="min-w-0 rounded-lg border border-[#deded8] bg-white">
       <figcaption className="flex items-center justify-between gap-2 border-b border-[#e4e4e0] px-5 py-4 font-mono text-[11px] text-[#626262] sm:px-8 sm:text-xs">
-        myporfolioo.vercel.app/nara
+        myporfolioo.vercel.app/sayidj
         <span className="flex gap-1" aria-hidden="true">
           {[1, 2, 3].map((dot) => <span key={dot} className="size-1.5 rounded-full bg-[#cecec8]" />)}
         </span>
@@ -33,7 +34,7 @@ function PortfolioPreview() {
         <div className="flex items-center gap-4">
           <span className="grid size-14 place-items-center rounded-full bg-[#174c43] font-medium text-white" aria-hidden="true">NA</span>
           <div>
-            <p className="text-xl font-medium tracking-tight">Nara Aditya</p>
+            <p className="text-xl font-medium tracking-tight">Sayid Muhammad J.</p>
             <p className="text-sm text-[#626262]">Desainer grafis</p>
           </div>
         </div>
@@ -115,7 +116,7 @@ export default function Home() {
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e4e4e0] py-8 text-sm text-[#626262]">
           <Link href="/" className="font-medium text-[#171717]">MyPorto</Link>
           <Link href={blogDirectory} prefetch={false} className="text-[#174c43] hover:underline">Jelajah blog</Link>
-          <p>&copy; {new Date().getFullYear()} MyPorto</p>
+          <p>&copy; {new Date().getFullYear()} MyPorto <span className="ml-2 font-mono text-xs font-normal text-[#626262]">v{version}</span></p>
         </footer>
       </div>
     </div>

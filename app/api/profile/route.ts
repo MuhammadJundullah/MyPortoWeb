@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import prisma from "@/lib/prisma";
@@ -49,6 +50,7 @@ export async function PUT(req: NextRequest) {
       data: { ...parsed.data, email: parsed.data.email.toLowerCase(), photo: photoUrl },
       select: { id: true, username: true, name: true, email: true, phone: true, photo: true, instagram: true, twitter: true, linkedin: true, github: true, upwork: true },
     });
+    revalidatePath(`/${updated.username}`);
     return apiResponse(true, updated, "Profile updated successfully.", 200);
   } catch (error: any) {
     if (error?.code === "P2002") return handleError(null, "Email sudah digunakan.", 409);

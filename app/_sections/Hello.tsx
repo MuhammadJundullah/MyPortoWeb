@@ -5,7 +5,7 @@ import HeaderScroll from "@/app/_components/HeaderScrool/HeaderScrool";
 
 interface HeroProps {
   username?: string;
-  data: { role: string; name: string; photo?: string | null; linkedin?: string | null; github?: string | null };
+  data: { role: string; name: string; photo?: string | null; linkedin?: string | null; github?: string | null; upwork?: string | null };
 }
 
 export default function Hello({ data, username }: HeroProps) {
@@ -13,6 +13,7 @@ export default function Hello({ data, username }: HeroProps) {
   const links = [
     { title: "LinkedIn", href: data.linkedin },
     { title: "GitHub", href: data.github },
+    { title: "Upwork", href: data.upwork && /^https?:\/\//i.test(data.upwork) ? data.upwork : null },
     { title: "Blog", href: username ? `/${username}/blog` : null },
   ];
 
